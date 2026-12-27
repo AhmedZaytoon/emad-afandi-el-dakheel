@@ -1148,26 +1148,26 @@ a { color: var(--amber); }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 42%, rgba(122, 22, 43, 0.24), rgba(19, 13, 22, 0.68) 70%);
   border: 1px solid rgba(229, 169, 59, 0.28); border-radius: 22px;
-  padding: 28px 16px 20px; min-height: 410px; overflow: hidden;
-  --bx-scale: 0.88;
+  padding: 40px 18px 26px; min-height: 440px; overflow: hidden;
+  --bx-scale: 0.72;
 }
 .bx-scaler {
   width: calc(106mm * var(--bx-scale));
   height: calc(106mm * var(--bx-scale));
   display: flex; align-items: center; justify-content: center;
   position: relative;
-  perspective: 1100px;
+  perspective: 1200px;
 }
 .bx-pivot {
   width: 106mm; height: 106mm; position: relative;
   transform-style: preserve-3d;
-  transform: scale(var(--bx-scale)) rotateX(22deg) rotateY(-24deg);
+  transform: scale(var(--bx-scale)) rotateX(16deg) rotateY(-20deg);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: grab;
 }
 .bx-pivot:active { cursor: grabbing; }
 .bx-pivot.lid-open {
-  transform: scale(var(--bx-scale)) rotateX(34deg) rotateY(-28deg) translateY(18px);
+  transform: scale(var(--bx-scale)) rotateX(30deg) rotateY(-24deg) translateY(22px);
 }
 
 /* Inner Fitted Base (102x102x25mm) */
@@ -1220,7 +1220,7 @@ a { color: var(--amber); }
   transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
 }
 .bx-pivot.lid-open .bx-lid {
-  transform: translateZ(66mm) translateY(-68mm) rotateX(-16deg);
+  transform: translateZ(56mm) translateY(-64mm) rotateX(-16deg);
 }
 .l-top {
   width: 106mm; height: 106mm; background: var(--obs); transform: translateZ(0);
@@ -1231,7 +1231,7 @@ a { color: var(--amber); }
 .l-e { width: 26mm; height: 106mm; top: 0; right: 0; transform-origin: center right; transform: rotateY(90deg); background: #1E1626; }
 .l-w { width: 26mm; height: 106mm; top: 0; left: 0; transform-origin: center left; transform: rotateY(-90deg); background: #191220; }
 
-.stage-controls { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 4; }
+.stage-controls { display: flex; gap: 10px; margin-top: 44px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 4; }
 
 /* ---- Sections ---- */
 section.sec { padding: 48px 0; }
@@ -1396,12 +1396,12 @@ footer {
 /* ---- Strict Mobile Responsiveness (<= 900px & <= 600px) ---- */
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 26px 16px 24px; }
-  .stage-3d { --bx-scale: 0.78; min-height: 360px; }
+  .stage-3d { --bx-scale: 0.66; min-height: 390px; }
   .nav-links a { display: none; }
   .inv-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .stage-3d { --bx-scale: 0.62; min-height: 310px; padding: 20px 8px 16px; }
+  .stage-3d { --bx-scale: 0.56; min-height: 340px; padding: 34px 12px 22px; }
   .nav { padding: 8px 12px; }
   .nav-logo-bg img { height: 28px; }
   .nav-brand-txt b { font-size: 17px; }
@@ -2576,14 +2576,14 @@ const toAr = n => String(n).replace(/[0-9]/g, d => AR_NUMS[+d]);
 
 // ---- 3D Box Orbit & Lid Toggle ----
 let lidOpen = false;
-let rotX = 22, rotY = -24;
+let rotX = 16, rotY = -20;
 let dragging = false, lastX = 0, lastY = 0;
 const pivot = document.getElementById('boxPivot');
 const lidBtn = document.getElementById('lidToggleBtn');
 
 function applyBoxTransform() {
   if (lidOpen) {
-    pivot.style.transform = `scale(var(--bx-scale)) rotateX(${Math.max(12, rotX + 10)}deg) rotateY(${rotY}deg) translateY(18px)`;
+    pivot.style.transform = `scale(var(--bx-scale)) rotateX(${Math.max(12, rotX + 14)}deg) rotateY(${rotY - 4}deg) translateY(22px)`;
   } else {
     pivot.style.transform = `scale(var(--bx-scale)) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
   }
@@ -2595,7 +2595,7 @@ function toggleLid() {
   applyBoxTransform();
 }
 function resetBoxView() {
-  rotX = 22; rotY = -24;
+  rotX = 16; rotY = -20;
   lidOpen = false;
   pivot.classList.remove('lid-open');
   lidBtn.textContent = 'افتح الغطاء';
