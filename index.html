@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدخيل — ألعاب الأفندي | كافيه عماد أفندي</title>
+<meta property="og:title" content="الدخيل — ألعاب الأفندي | كافيه عماد أفندي">
+<meta property="og:description" content="الكل عارف السر… إلا واحد بيمثّل! علبة مربّعة بغطاء منفصل + ٥٤ كارت مربّع + ٨ أختام شمع + غرفة تحقيق تفاعلية كاملة بالموبايل!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedzaytoon.github.io/emad-afandi-el-dakheel/">
+<meta property="og:image" content="https://ahmedzaytoon.github.io/emad-afandi-el-dakheel/assets/og-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --obs: #130D16;
+  --plum: #1E1626;
+  --plum-hi: #2B1F36;
+  --crim: #7A162B;
+  --crim-hi: #B32642;
+  --silver: #D8D3E0;
+  --parch: #F2EEF7;
+  --amber: #E5A93B;
+  --emerald: #1E6B52;
+  --indigo: #2A3B63;
+  --ink: #1B1221;
+  --muted: #5A4D63;
+}
+
+* { box-sizing: border-box; }
+
+/* ---- Square Mystery Card: 74x74mm trim, 80x80mm w/ 3mm bleed, 4mm radius ---- */
+.card-bleed {
+  position: relative;
+  width: 80mm;
+  height: 80mm;
+  overflow: hidden;
+  direction: rtl;
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--parch);
+  color: var(--ink);
+}
+.card-trim-clip {
+  width: 74mm;
+  height: 74mm;
+  overflow: hidden;
+  position: relative;
+  border-radius: 4mm;
+}
+.card-trim-clip .card-bleed {
+  position: absolute;
+  top: -3mm;
+  left: -3mm;
+}
+.card-inner {
+  position: absolute;
+  inset: 3mm;
+  border-radius: 4mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 2.8mm 3mm 2.6mm;
+}
+
+/* Card Back: Obsidian-Plum Velvet + Keyhole Art Deco Lattice */
+.card-back {
+  background-color: var(--obs);
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(122, 22, 43, 0.34), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(42, 59, 99, 0.25), transparent 80%),
+    url("assets/asset_01.svg");
+  background-size: 100% 100%, 100% 100%, 16mm 16mm;
+}
+.back-frame {
+  position: absolute;
+  inset: 6mm;
+  border: 0.48mm solid var(--amber);
+  border-radius: 3.4mm;
+  padding: 1.1mm;
+}
+.back-frame-in {
+  width: 100%;
+  height: 100%;
+  border: 0.22mm solid rgba(216, 211, 224, 0.48);
+  border-radius: 2.5mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5mm;
+  gap: 1.6mm;
+}
+.back-logo-box {
+  background: var(--obs);
+  border: 0.3mm solid rgba(229, 169, 59, 0.48);
+  border-radius: 3mm;
+  padding: 2.5mm 3.2mm 1.2mm;
+  box-shadow: 0 0 0 0.7mm rgba(122, 22, 43, 0.32);
+}
+.back-logo-box img {
+  width: 28mm;
+  height: auto;
+  display: block;
+}
+.back-title {
+  font-family: 'Amiri', serif;
+  font-size: 17pt;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.15;
+  margin-top: 0.2mm;
+}
+.back-sub {
+  font-size: 6.4pt;
+  font-weight: 700;
+  color: var(--silver);
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+}
+.back-corner {
+  position: absolute;
+  width: 3.6mm;
+  height: 3.6mm;
+  border-color: var(--crim-hi);
+  border-style: solid;
+}
+.back-corner.tl { top: 1.5mm; left: 1.5mm; border-width: 0.45mm 0 0 0.45mm; }
+.back-corner.tr { top: 1.5mm; right: 1.5mm; border-width: 0.45mm 0.45mm 0 0; }
+.back-corner.bl { bottom: 1.5mm; left: 1.5mm; border-width: 0 0 0.45mm 0.45mm; }
+.back-corner.br { bottom: 1.5mm; right: 1.5mm; border-width: 0 0.45mm 0.45mm 0; }
+
+/* Dark Welcome Card T00 */
+.card-T {
+  background: radial-gradient(circle at 50% 25%, #2B1F36 0%, #130D16 74%);
+  color: var(--parch);
+}
+.card-T .card-inner {
+  border: 0.4mm solid rgba(229, 169, 59, 0.55);
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 2.6mm 3.2mm 2.8mm;
+  margin: 2.2mm;
+  inset: 3mm;
+}
+.t-top-badge {
+  background: var(--crim);
+  color: var(--parch);
+  font-size: 6pt;
+  font-weight: 800;
+  padding: 0.7mm 2.8mm;
+  border-radius: 99px;
+  border: 0.25mm solid var(--amber);
+  line-height: 1.25;
+}
+.t-logo-wrap {
+  background: var(--obs);
+  border-radius: 2.4mm;
+  padding: 1.6mm 2.4mm 0.8mm;
+  border: 0.25mm solid rgba(229, 169, 59, 0.35);
+}
+.t-logo-wrap img { width: 22mm; height: auto; display: block; }
+.t-title {
+  font-family: 'Amiri', serif;
+  font-size: 19pt;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.1;
+}
+.t-tag {
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: var(--silver);
+  line-height: 1.3;
+}
+.t-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4mm;
+  width: 100%;
+  background: rgba(30, 22, 38, 0.85);
+  border: 0.28mm solid rgba(216, 211, 224, 0.3);
+  border-radius: 2.4mm;
+  padding: 2mm 2.2mm;
+}
+.t-qr-box {
+  background: #FFFFFF;
+  padding: 1mm;
+  border-radius: 1.6mm;
+  flex-shrink: 0;
+  border: 0.3mm solid var(--amber);
+}
+.t-qr-box img { width: 15.5mm; height: 15.5mm; display: block; }
+.t-meta {
+  text-align: right;
+  font-size: 6.1pt;
+  line-height: 1.45;
+  color: var(--parch);
+}
+.t-meta b { color: var(--amber); }
+.t-foot {
+  font-size: 5.5pt;
+  color: var(--silver);
+  line-height: 1.25;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 0.6mm;
+  border-top: 0.2mm solid rgba(229, 169, 59, 0.32);
+}
+
+/* Role Cards R01..R08 */
+.card-R {
+  background: linear-gradient(180deg, #1E1626 0%, #130D16 100%);
+  color: var(--parch);
+}
+.card-R.is-intruder {
+  background: radial-gradient(circle at 50% 25%, #5C1121 0%, #1E0D15 65%, #130D16 100%);
+}
+.card-R .card-inner {
+  border: 0.42mm solid rgba(229, 169, 59, 0.55);
+  padding: 2.4mm 2.6mm 2.2mm;
+  justify-content: space-between;
+  gap: 1.2mm;
+}
+.card-R.is-intruder .card-inner {
+  border-color: var(--crim-hi);
+  box-shadow: inset 0 0 0 0.35mm rgba(229, 169, 59, 0.25);
+}
+.r-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.28mm solid rgba(229, 169, 59, 0.45);
+  padding-bottom: 1.1mm;
+  gap: 1.5mm;
+}
+.card-R.is-intruder .r-hdr { border-bottom-color: rgba(179, 38, 66, 0.8); }
+.r-name-wrap { display: flex; align-items: center; gap: 1.4mm; min-width: 0; }
+.r-code {
+  font-size: 5.5pt;
+  font-weight: 800;
+  background: var(--obs);
+  color: var(--amber);
+  border: 0.25mm solid var(--amber);
+  border-radius: 1.2mm;
+  padding: 0.3mm 1.3mm;
+  direction: ltr;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+.card-R.is-intruder .r-code { color: #FFD9E0; border-color: var(--crim-hi); background: var(--crim); }
+.r-title {
+  font-family: 'Amiri', serif;
+  font-size: 12.2pt;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.card-R.is-intruder .r-title { color: #FFF0F3; font-size: 13pt; }
+.r-badge {
+  font-size: 5.3pt;
+  font-weight: 800;
+  background: var(--indigo);
+  color: var(--parch);
+  border: 0.2mm solid var(--silver);
+  border-radius: 99px;
+  padding: 0.4mm 1.7mm;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7mm;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.25;
+}
+.r-badge.detective { background: var(--emerald); border-color: var(--amber); color: #F7F4EA; }
+.r-badge.intruder { background: var(--crim-hi); border-color: #FFD9E0; color: #FFFFFF; }
+.tiny-ico { width: 2.6mm; height: 2.6mm; display: inline-block; flex-shrink: 0; }
+
+.r-mid {
+  display: grid;
+  grid-template-columns: 27.5mm 1fr;
+  gap: 2.2mm;
+  align-items: center;
+}
+.r-art-box {
+  width: 27.5mm;
+  height: 27.5mm;
+  border-radius: 2.2mm;
+  border: 0.4mm solid var(--amber);
+  background: var(--obs);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4mm;
+}
+.r-art-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 1.6mm;
+  display: block;
+}
+.r-power {
+  font-size: 6.4pt;
+  line-height: 1.42;
+  color: var(--parch);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border-right: 0.75mm solid var(--amber);
+  border-radius: 1.4mm;
+  padding: 1.8mm 2mm;
+}
+.r-power-lbl {
+  font-size: 5.5pt;
+  font-weight: 800;
+  color: var(--amber);
+  margin-bottom: 0.5mm;
+  line-height: 1.2;
+}
+
+/* Intruder big portrait layout (NO MATRIX) */
+.r-intruder-mid {
+  display: grid;
+  grid-template-columns: 33mm 1fr;
+  gap: 2.4mm;
+  align-items: center;
+  flex: 1;
+}
+.r-intruder-art {
+  width: 33mm;
+  height: 33mm;
+  border-radius: 2.6mm;
+  border: 0.55mm solid var(--crim-hi);
+  background: var(--obs);
+  padding: 0.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.r-intruder-art img { width: 100%; height: 100%; object-fit: contain; border-radius: 2mm; display: block; }
+.r-intruder-warn {
+  background: rgba(179, 38, 66, 0.25);
+  border: 0.35mm solid var(--crim-hi);
+  border-radius: 2mm;
+  padding: 2mm;
+  font-size: 6.7pt;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #FFE8ED;
+}
+.r-tips {
+  background: rgba(19, 13, 22, 0.85);
+  border: 0.28mm solid rgba(216, 211, 224, 0.3);
+  border-radius: 2mm;
+  padding: 1.7mm 2.3mm;
+}
+.r-tips-ttl {
+  font-size: 5.8pt;
+  font-weight: 800;
+  color: var(--amber);
+  margin-bottom: 0.6mm;
+  line-height: 1.2;
+}
+.r-tips ul {
+  margin: 0;
+  padding-right: 3.6mm;
+  font-size: 5.8pt;
+  line-height: 1.42;
+  color: var(--parch);
+}
+
+/* Compact 3x4 Secret Code Matrix */
+.mx-wrap {
+  background: var(--parch);
+  border: 0.35mm solid var(--amber);
+  border-radius: 1.9mm;
+  padding: 1.1mm 1.3mm 1mm;
+  color: var(--ink);
+}
+.mx-title {
+  font-size: 5.2pt;
+  font-weight: 800;
+  color: var(--crim);
+  text-align: center;
+  margin-bottom: 0.5mm;
+  line-height: 1.2;
+}
+.mx-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6.8pt;
+  table-layout: fixed;
+}
+.mx-tbl th, .mx-tbl td {
+  border: 0.2mm solid rgba(27, 18, 33, 0.22);
+  text-align: center;
+  padding: 0.45mm 0.4mm;
+  line-height: 1.15;
+}
+.mx-tbl thead th {
+  background: var(--plum);
+  color: var(--amber);
+  font-size: 5.8pt;
+  font-weight: 800;
+}
+.mx-tbl tbody th {
+  background: #EAE3F2;
+  color: var(--ink);
+  font-size: 5.4pt;
+  font-weight: 800;
+  width: 34%;
+  white-space: nowrap;
+}
+.suit-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7mm;
+}
+.suit-ico { width: 2.7mm; height: 2.7mm; display: inline-block; flex-shrink: 0; }
+.mx-tbl tbody td {
+  font-weight: 900;
+  font-size: 7.4pt;
+  background: #FFFFFF;
+  color: var(--obs);
+}
+.r-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 5pt;
+  color: var(--silver);
+  opacity: 0.85;
+  line-height: 1.2;
+  padding: 0 0.5mm;
+}
+
+/* Location Cards L01..L30 (Cool Parchment, HUGE 1:1 uncropped art) */
+.card-L {
+  background: linear-gradient(180deg, #F8F5FC 0%, #ECE6F4 100%);
+  color: var(--ink);
+}
+.card-L .card-inner {
+  border: 0.4mm solid var(--plum-hi);
+  box-shadow: inset 0 0 0 0.25mm rgba(229, 169, 59, 0.55);
+  padding: 2.2mm 2.6mm 2mm;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2mm;
+}
+.l-hdr {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5mm;
+  background: var(--obs);
+  color: var(--amber);
+  border-radius: 1.8mm;
+  padding: 1.1mm 2mm;
+  border-bottom: 0.4mm solid var(--amber);
+}
+.l-code {
+  font-size: 5.5pt;
+  font-weight: 800;
+  background: var(--crim);
+  color: #FFF;
+  border-radius: 1mm;
+  padding: 0.25mm 1.2mm;
+  direction: ltr;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+.l-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 7.9pt;
+  font-weight: 900;
+  color: var(--parch);
+  line-height: 1.45;
+  text-align: center;
+  flex: 1;
+  padding: 0.2mm 0;
+}
+.l-art-frame {
+  width: 44.5mm;
+  height: 44.5mm;
+  border-radius: 2.4mm;
+  background: var(--obs);
+  border: 0.45mm solid var(--amber);
+  padding: 0.6mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.l-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 1.8mm;
+  display: block;
+}
+.l-clues {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 1.2mm;
+  flex-wrap: nowrap;
+}
+.clue-chip {
+  font-size: 5.5pt;
+  font-weight: 700;
+  background: #FFFFFF;
+  color: var(--plum);
+  border: 0.25mm solid rgba(42, 59, 99, 0.35);
+  border-radius: 99px;
+  padding: 0.45mm 2mm;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.l-foot {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.9pt;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+/* Round Key & Twist Cards M01..M12 */
+.card-M {
+  background: var(--parch);
+  color: var(--ink);
+}
+.card-M .card-inner {
+  border: 0.45mm solid var(--suit-color, var(--plum));
+  padding: 0;
+  justify-content: space-between;
+}
+.m-top {
+  background: var(--suit-color, var(--plum));
+  color: #FFFFFF;
+  padding: 2mm 2.8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5mm solid var(--amber);
+}
+.m-coord {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1mm;
+  background: var(--obs);
+  color: var(--amber);
+  border: 0.3mm solid var(--amber);
+  border-radius: 99px;
+  padding: 0.55mm 2.3mm;
+  font-size: 7.4pt;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.m-code {
+  font-size: 6pt;
+  font-weight: 800;
+  color: #F2EEF7;
+  direction: ltr;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 1.2mm;
+  padding: 0.3mm 1.4mm;
+  line-height: 1.2;
+}
+.m-body {
+  padding: 2mm 2.8mm 1.6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 1.6mm;
+}
+.m-hero {
+  display: grid;
+  grid-template-columns: 28.5mm 1fr;
+  gap: 2.3mm;
+  align-items: center;
+}
+.m-art-box {
+  width: 28.5mm;
+  height: 28.5mm;
+  border-radius: 2.2mm;
+  background: var(--obs);
+  border: 0.4mm solid var(--suit-color, var(--amber));
+  padding: 0.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-art-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 1.6mm;
+  display: block;
+}
+.m-title {
+  font-family: 'Amiri', serif;
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--suit-color, var(--plum));
+  line-height: 1.18;
+  margin-bottom: 0.8mm;
+}
+.m-sub {
+  font-size: 5.8pt;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.m-rule-box {
+  background: var(--suit-tint, #EFEAF5);
+  border: 0.3mm solid var(--suit-color, var(--plum));
+  border-right: 1mm solid var(--suit-color, var(--plum));
+  border-radius: 2mm;
+  padding: 2.2mm 2.4mm;
+  font-size: 7.5pt;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: right;
+}
+.m-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 5pt;
+  font-weight: 700;
+  color: var(--muted);
+  border-top: 0.2mm solid rgba(27, 18, 33, 0.16);
+  padding: 1mm 2.8mm 1.5mm;
+  line-height: 1.2;
+}
+
+/* Guide Question Cards Q01..Q02 */
+.card-Q {
+  background: linear-gradient(180deg, #F6F2FB 0%, #EAE3F4 100%);
+  color: var(--ink);
+}
+.card-Q .card-inner {
+  border: 0.4mm solid var(--indigo);
+  padding: 2.2mm 2.6mm 2mm;
+  justify-content: space-between;
+  gap: 1.2mm;
+}
+.q-hdr {
+  display: grid;
+  grid-template-columns: 16.5mm 1fr;
+  gap: 2mm;
+  align-items: center;
+  background: var(--obs);
+  color: var(--parch);
+  border-radius: 2mm;
+  padding: 1.3mm 1.8mm;
+  border-bottom: 0.4mm solid var(--amber);
+}
+.q-art {
+  width: 16.5mm;
+  height: 16.5mm;
+  border-radius: 1.4mm;
+  background: #000;
+  border: 0.3mm solid var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3mm;
+}
+.q-art img { width: 100%; height: 100%; object-fit: contain; border-radius: 1.1mm; display: block; }
+.q-title {
+  font-family: 'Amiri', serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.18;
+}
+.q-sub { font-size: 5.3pt; color: var(--silver); line-height: 1.3; margin-top: 0.4mm; }
+.q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9mm;
+  flex: 1;
+  justify-content: center;
+}
+.q-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2mm;
+  font-size: 5.6pt;
+  font-weight: 700;
+  line-height: 1.4;
+  background: #FFFFFF;
+  border: 0.2mm solid rgba(42, 59, 99, 0.22);
+  border-radius: 1.3mm;
+  padding: 0.9mm 1.4mm;
+}
+.q-num {
+  background: var(--indigo);
+  color: #FFF;
+  border-radius: 99px;
+  min-width: 3.6mm;
+  height: 3.6mm;
+  font-size: 5pt;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.2mm;
+}
+
+/* Blank Create-Your-Own Card B00 */
+.card-B {
+  background: linear-gradient(180deg, #F5FAF8 0%, #E7F2EE 100%);
+  color: var(--ink);
+}
+.card-B .card-inner {
+  border: 0.45mm solid var(--emerald);
+  padding: 2.3mm 2.8mm 2.2mm;
+  justify-content: space-between;
+  gap: 1.4mm;
+}
+.b-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--emerald);
+  color: #FFF;
+  padding: 1.2mm 2.2mm;
+  border-radius: 1.8mm;
+  border-bottom: 0.4mm solid var(--amber);
+}
+.b-title { font-family: 'Amiri', serif; font-size: 11.2pt; font-weight: 700; line-height: 1.15; }
+.b-code { font-size: 5.5pt; font-weight: 800; direction: ltr; background: var(--obs); color: var(--amber); padding: 0.25mm 1.2mm; border-radius: 1mm; line-height: 1.2; }
+.b-mid { display: grid; grid-template-columns: 27mm 1fr; gap: 2.2mm; align-items: center; }
+.b-art {
+  width: 27mm;
+  height: 27mm;
+  border-radius: 2mm;
+  border: 0.4mm solid var(--emerald);
+  background: var(--obs);
+  padding: 0.4mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.b-art img { width: 100%; height: 100%; object-fit: contain; border-radius: 1.5mm; display: block; }
+.b-tip { font-size: 6.2pt; font-weight: 700; color: var(--emerald); line-height: 1.42; }
+.b-lines {
+  background: #FFFFFF;
+  border: 0.28mm dashed var(--emerald);
+  border-radius: 2mm;
+  padding: 1.8mm 2.4mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6mm;
+}
+.b-line-lbl { font-size: 5.3pt; font-weight: 800; color: var(--emerald); margin-bottom: -1.6mm; line-height: 1.2; }
+.b-line { border-bottom: 0.28mm solid rgba(30, 107, 82, 0.5); height: 3.2mm; }
+.b-chips-write { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5mm; }
+.b-chip-slot { border: 0.25mm dashed rgba(30, 107, 82, 0.55); border-radius: 99px; height: 4.5mm; }
+
+/* ---- Circular Wax-Seal Token: 32mm trim, 38mm bleed ---- */
+.tk-bleed {
+  width: 38mm;
+  height: 38mm;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}
+.tk-trim {
+  width: 32mm;
+  height: 32mm;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--tk-ink, #F2EEF7);
+  border: 0.9mm solid var(--tk-ring, #E5A93B);
+  box-shadow: inset 0 0 0 0.8mm rgba(19, 13, 22, 0.55), inset 0 0 0 1.25mm rgba(229, 169, 59, 0.45);
+}
+.tk-scallop {
+  position: absolute;
+  inset: -1.1mm;
+  border-radius: 50%;
+  border: 0.35mm dotted rgba(229, 169, 59, 0.85);
+  pointer-events: none;
+}
+.tk-cut-guide {
+  position: absolute;
+  inset: 2.9mm;
+  border-radius: 50%;
+  border: 0.22mm dashed #C02642;
+  pointer-events: none;
+}
+.tk-lbl {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 19pt;
+  line-height: 1.05;
+  color: var(--tk-ring, #E5A93B);
+}
+.tk-lbl.small { font-family: 'Cairo', sans-serif; font-size: 8.6pt; font-weight: 900; line-height: 1.22; color: var(--tk-ink); padding: 0 2mm; }
+.tk-sub { font-size: 5pt; font-weight: 700; color: var(--silver); margin-top: 0.5mm; line-height: 1.2; }
+
+/* ---- Bi-Fold Square Casebook Leaflet (148x74mm flat, 154x80mm bleed) ---- */
+.lf-bleed {
+  width: 154mm;
+  height: 80mm;
+  position: relative;
+  overflow: hidden;
+  direction: ltr;
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--obs);
+}
+.lf-trim {
+  position: absolute;
+  inset: 3mm;
+  width: 148mm;
+  height: 74mm;
+  display: grid;
+  grid-template-columns: 74mm 74mm;
+  overflow: hidden;
+}
+.lf-fold-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-left: 0.28mm dashed rgba(229, 169, 59, 0.72);
+  z-index: 5;
+  pointer-events: none;
+}
+.lf-page {
+  width: 74mm;
+  height: 74mm;
+  direction: rtl;
+  padding: 3.4mm 3.6mm 3mm;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lf-cover {
+  background: radial-gradient(circle at 50% 25%, #2D1D38 0%, #130D16 74%);
+  color: var(--parch);
+  text-align: center;
+  align-items: center;
+  border: 0.4mm solid rgba(229, 169, 59, 0.45);
+}
+.lf-back {
+  background: linear-gradient(180deg, #1E1626 0%, #130D16 100%);
+  color: var(--parch);
+  border: 0.35mm solid rgba(216, 211, 224, 0.28);
+}
+.lf-light {
+  background: linear-gradient(180deg, #F8F5FC 0%, #ECE6F4 100%);
+  color: var(--ink);
+  border: 0.3mm solid rgba(42, 59, 99, 0.2);
+}
+.lf-h {
+  font-family: 'Amiri', serif;
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: var(--crim);
+  border-bottom: 0.35mm solid var(--amber);
+  padding-bottom: 0.6mm;
+  margin-bottom: 1.2mm;
+  line-height: 1.2;
+}
+.lf-h.dark { color: var(--amber); border-bottom-color: rgba(229, 169, 59, 0.5); }
+.lf-p { font-size: 5.55pt; line-height: 1.44; margin: 0 0 1mm; }
+.lf-ul { margin: 0; padding-right: 3.5mm; font-size: 5.45pt; line-height: 1.43; }
+.lf-ul li { margin-bottom: 0.5mm; }
+.lf-step {
+  background: #FFFFFF;
+  border: 0.22mm solid rgba(27, 18, 33, 0.16);
+  border-right: 0.7mm solid var(--crim);
+  border-radius: 1.2mm;
+  padding: 1mm 1.5mm;
+  margin-bottom: 1mm;
+  font-size: 5.35pt;
+  line-height: 1.38;
+}
+.lf-step b { color: var(--crim); }
+.lf-score-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 5.35pt;
+  margin-top: 0.8mm;
+}
+.lf-score-tbl th, .lf-score-tbl td {
+  border: 0.2mm solid rgba(229, 169, 59, 0.35);
+  padding: 0.8mm 1.2mm;
+  text-align: right;
+  line-height: 1.3;
+}
+.lf-score-tbl th { background: var(--crim); color: #FFF; font-weight: 800; }
+.lf-score-tbl td { background: rgba(255, 255, 255, 0.05); color: var(--parch); }
+
+/* ---- Crop / Registration Marks ---- */
+.crop-host { position: relative; }
+.cm { position: absolute; background: #111111; z-index: 20; pointer-events: none; }
+.cm.h { height: 0.2mm; width: 2.2mm; }
+.cm.v { width: 0.2mm; height: 2.2mm; }
+
+/* ---- Two-Piece Square Telescoping Collector Box Dielines ---- */
+/* Outer Lid: 106x106x26mm -> flat cross 158x158mm (+ 11mm glue flaps -> 180x180mm) */
+/* Inner Base: 102x102x25mm -> flat cross 152x152mm (+ 11mm glue flaps -> 174x174mm) */
+.dl-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #F4F0F8;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  color: #1B1221;
+  overflow: hidden;
+}
+.dl-meta {
+  font-size: 7.2pt;
+  font-weight: 800;
+  color: #1E1626;
+  margin-bottom: 2.5mm;
+  text-align: center;
+  line-height: 1.3;
+}
+.dl-legend {
+  margin-top: 2.5mm;
+  display: flex;
+  gap: 5mm;
+  font-size: 6pt;
+  font-weight: 700;
+  color: #3D2F47;
+  line-height: 1.25;
+}
+.dl-leg-item { display: inline-flex; align-items: center; gap: 1.4mm; }
+.dl-sw-cut { width: 6mm; border-top: 0.45mm solid #C02642; display: inline-block; }
+.dl-sw-fold { width: 6mm; border-top: 0.4mm dashed #1F78B4; display: inline-block; }
+.dl-cross-lid, .dl-cross-base {
+  position: relative;
+  direction: ltr; /* CRITICAL: keeps geometry exact; Arabic panels explicitly set dir=rtl */
+}
+.dl-cross-lid { width: 158mm; height: 158mm; }
+.dl-cross-base { width: 152mm; height: 152mm; }
+.dl-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  border: 0.35mm dashed #1F78B4;
+  direction: rtl; /* CRITICAL: prevents '!' flipping inside LTR dieline container */
+}
+.dl-panel.outer-cut { border-style: solid; border-color: #C02642; }
+.dl-flap {
+  position: absolute;
+  background: rgba(122, 22, 43, 0.14);
+  border: 0.35mm solid #C02642;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5pt;
+  font-weight: 800;
+  color: #7A162B;
+  direction: rtl;
+}
+.lid-face-dark {
+  background: radial-gradient(circle at 50% 40%, #2B1A33 0%, #130D16 78%);
+  color: var(--parch);
+}
+.lid-wall {
+  background: linear-gradient(135deg, #1E1626 0%, #130D16 100%);
+  color: var(--amber);
+  font-size: 6.4pt;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.base-wall {
+  background: linear-gradient(135deg, #7A162B 0%, #4E0E1D 100%);
+  color: var(--parch);
+  font-size: 6.2pt;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.base-floor {
+  background: radial-gradient(circle at 50% 50%, #2E1320 0%, #130D16 80%);
+  color: var(--parch);
+}
+.lid-hero-inner {
+  width: 100%;
+  height: 100%;
+  padding: 4.5mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 0.45mm solid var(--amber);
+  position: relative;
+}
+.lid-hero-frame {
+  width: 58mm;
+  height: 58mm;
+  border-radius: 3mm;
+  border: 0.65mm solid var(--amber);
+  box-shadow: 0 0 0 1mm rgba(122, 22, 43, 0.55);
+  overflow: hidden;
+  background: var(--obs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lid-hero-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lid-logo-chip {
+  background: var(--obs);
+  padding: 1.4mm 2.2mm 0.6mm;
+  border-radius: 2mm;
+  border: 0.28mm solid rgba(229, 169, 59, 0.45);
+}
+.lid-logo-chip img { width: 20mm; height: auto; display: block; }
+.lid-title {
+  font-family: 'Amiri', serif;
+  font-size: 20pt;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.05;
+}
+.lid-tag { font-size: 6.4pt; font-weight: 700; color: var(--silver); line-height: 1.25; }
+.lid-spec-strip {
+  display: flex;
+  gap: 2.5mm;
+  font-size: 5.5pt;
+  font-weight: 800;
+  color: var(--parch);
+  background: rgba(122, 22, 43, 0.65);
+  border: 0.25mm solid var(--amber);
+  border-radius: 99px;
+  padding: 0.7mm 3mm;
+  line-height: 1.2;
+}
+
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 18% 0%, #24162D 0%, #130D16 42%, #0C0810 100%);
+  color: var(--parch);
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+img { max-width: 100%; }
+a { color: var(--amber); }
+
+.nav {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(19, 13, 22, 0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(229, 169, 59, 0.28);
+  padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-logo-bg {
+  background: var(--obs); border: 1px solid rgba(229, 169, 59, 0.4);
+  border-radius: 8px; padding: 4px 8px 2px;
+}
+.nav-logo-bg img { height: 34px; width: auto; display: block; }
+.nav-brand-txt b { display: block; font-family: 'Amiri', serif; font-size: 20px; color: var(--amber); line-height: 1.05; }
+.nav-brand-txt span { font-size: 11px; color: var(--silver); }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-links a {
+  text-decoration: none; font-size: 13px; font-weight: 700; color: var(--silver);
+  padding: 6px 12px; border-radius: 99px; transition: 0.2s;
+}
+.nav-links a:hover { color: var(--amber); background: rgba(229, 169, 59, 0.12); }
+.btn-cta {
+  background: linear-gradient(135deg, var(--crim), var(--crim-hi)); color: #fff;
+  border: 1px solid var(--amber); border-radius: 99px; padding: 8px 18px;
+  font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(179, 38, 66, 0.35); transition: 0.2s;
+}
+.btn-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06); color: var(--parch);
+  border: 1px solid rgba(216, 211, 224, 0.38); border-radius: 99px; padding: 8px 16px;
+  font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
+}
+.btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+/* ---- Hero & 3D Telescoping Square Collector Box ---- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: center;
+  padding: 44px 20px 38px;
+  max-width: 1220px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(122, 22, 43, 0.35); color: var(--amber);
+  border: 1px solid rgba(229, 169, 59, 0.55); border-radius: 99px;
+  padding: 5px 14px; font-size: 12.5px; font-weight: 800; margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Amiri', serif; font-size: clamp(44px, 6vw, 68px);
+  color: var(--amber); margin: 0; line-height: 1.05;
+}
+.hero-tag { font-size: clamp(18px, 2.3vw, 24px); font-weight: 800; color: var(--parch); margin: 8px 0 14px; line-height: 1.35; }
+.hero-desc { font-size: 15px; line-height: 1.75; color: var(--silver); margin: 0 0 20px; max-width: 540px; }
+.stat-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.stat-pill {
+  background: rgba(30, 22, 38, 0.9); border: 1px solid rgba(216, 211, 224, 0.25);
+  border-radius: 12px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+}
+.stat-pill b { color: var(--amber); margin-left: 4px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* 3D Box Stage (strict mobile containment!) */
+.stage-3d {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 42%, rgba(122, 22, 43, 0.24), rgba(19, 13, 22, 0.68) 70%);
+  border: 1px solid rgba(229, 169, 59, 0.28); border-radius: 22px;
+  padding: 28px 16px 20px; min-height: 410px; overflow: hidden;
+  --bx-scale: 0.88;
+}
+.bx-scaler {
+  width: calc(106mm * var(--bx-scale));
+  height: calc(106mm * var(--bx-scale));
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  perspective: 1100px;
+}
+.bx-pivot {
+  width: 106mm; height: 106mm; position: relative;
+  transform-style: preserve-3d;
+  transform: scale(var(--bx-scale)) rotateX(22deg) rotateY(-24deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: grab;
+}
+.bx-pivot:active { cursor: grabbing; }
+.bx-pivot.lid-open {
+  transform: scale(var(--bx-scale)) rotateX(34deg) rotateY(-28deg) translateY(18px);
+}
+
+/* Inner Fitted Base (102x102x25mm) */
+.bx-base {
+  position: absolute; left: 2mm; top: 2mm; width: 102mm; height: 102mm;
+  transform-style: preserve-3d; transform: translateZ(-12mm);
+}
+.bx-face {
+  position: absolute; backface-visibility: visible; box-sizing: border-box;
+  border: 0.4mm solid rgba(229, 169, 59, 0.55);
+}
+.b-floor {
+  width: 102mm; height: 102mm; background: radial-gradient(circle, #381322, #130D16 80%);
+  transform: translateZ(-12.5mm);
+  display: flex; align-items: center; justify-content: center; padding: 6mm;
+}
+.b-cradle {
+  width: 100%; height: 100%; border: 1.5mm solid #5B1122; border-radius: 3mm;
+  background: radial-gradient(circle at 50% 45%, #4A1020, #160A12 85%);
+  box-shadow: inset 0 6px 24px rgba(0,0,0,0.85);
+  display: flex; align-items: center; justify-content: space-between; padding: 5mm; gap: 3mm;
+}
+.b-stack {
+  width: 56mm; height: 56mm; border-radius: 3mm; position: relative;
+  background: var(--obs); border: 1px solid var(--amber);
+  box-shadow: 0 5px 0 #1E1626, 0 9px 0 #130D16, 0 13px 0 #2B1F36, 0 16px 22px rgba(0,0,0,0.7);
+  overflow: hidden;
+}
+.b-stack img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.b-tk-col { display: flex; flex-direction: column; gap: 3mm; align-items: center; }
+.b-tk-mini {
+  width: 22mm; height: 22mm; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #B32642, #5C1121 75%);
+  border: 1.5px solid var(--amber); color: var(--parch);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Amiri', serif; font-size: 16pt; font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.65);
+}
+.b-tk-mini.em { background: radial-gradient(circle at 35% 30%, #2D9372, #124433 75%); font-size: 7.5pt; font-family: 'Cairo', sans-serif; font-weight: 900; }
+.b-n { width: 102mm; height: 25mm; top: 0; left: 0; transform-origin: top center; transform: translateZ(-12.5mm) rotateX(90deg); background: linear-gradient(#6D1528, #3D0B17); }
+.b-s { width: 102mm; height: 25mm; bottom: 0; left: 0; transform-origin: bottom center; transform: translateZ(-12.5mm) rotateX(-90deg); background: linear-gradient(#7A162B, #4A0D1C); }
+.b-e { width: 25mm; height: 102mm; top: 0; right: 0; transform-origin: center right; transform: translateZ(-12.5mm) rotateY(90deg); background: linear-gradient(90deg, #5C1121, #3D0B17); }
+.b-w { width: 25mm; height: 102mm; top: 0; left: 0; transform-origin: center left; transform: translateZ(-12.5mm) rotateY(-90deg); background: linear-gradient(90deg, #3D0B17, #6D1528); }
+
+/* Outer Lift-Off Lid (106x106x26mm) */
+.bx-lid {
+  position: absolute; left: 0; top: 0; width: 106mm; height: 106mm;
+  transform-style: preserve-3d;
+  transform: translateZ(14mm);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.bx-pivot.lid-open .bx-lid {
+  transform: translateZ(66mm) translateY(-68mm) rotateX(-16deg);
+}
+.l-top {
+  width: 106mm; height: 106mm; background: var(--obs); transform: translateZ(0);
+  overflow: hidden; border: 1.5px solid var(--amber);
+}
+.l-n { width: 106mm; height: 26mm; top: 0; left: 0; transform-origin: top center; transform: rotateX(90deg); background: #1E1626; }
+.l-s { width: 106mm; height: 26mm; bottom: 0; left: 0; transform-origin: bottom center; transform: rotateX(-90deg); background: #130D16; display: flex; align-items: center; justify-content: center; color: var(--amber); font-weight: 800; font-size: 9pt; direction: rtl; }
+.l-e { width: 26mm; height: 106mm; top: 0; right: 0; transform-origin: center right; transform: rotateY(90deg); background: #1E1626; }
+.l-w { width: 26mm; height: 106mm; top: 0; left: 0; transform-origin: center left; transform: rotateY(-90deg); background: #191220; }
+
+.stage-controls { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 4; }
+
+/* ---- Sections ---- */
+section.sec { padding: 48px 0; }
+.sec-head { text-align: center; margin-bottom: 26px; }
+.sec-head h2 { font-family: 'Amiri', serif; font-size: clamp(28px, 3.6vw, 40px); color: var(--amber); margin: 0 0 6px; line-height: 1.2; }
+.sec-head p { color: var(--silver); font-size: 14.5px; margin: 0 auto; max-width: 660px; line-height: 1.65; }
+
+/* Filter Bar & 54-Card Gallery */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+.f-btn {
+  background: rgba(30, 22, 38, 0.9); color: var(--silver);
+  border: 1px solid rgba(216, 211, 224, 0.25); border-radius: 99px;
+  padding: 7px 16px; font-family: inherit; font-weight: 700; font-size: 13px;
+  cursor: pointer; transition: 0.2s;
+}
+.f-btn.active, .f-btn:hover {
+  background: linear-gradient(135deg, var(--crim), var(--crim-hi));
+  color: #fff; border-color: var(--amber);
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+.g-card {
+  cursor: pointer; border-radius: 4mm; transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  width: 74mm; height: 74mm; max-width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  transform: scale(0.84); transform-origin: center top;
+  margin-bottom: -11mm;
+}
+.g-card:hover { transform: scale(0.88) translateY(-4px); box-shadow: 0 18px 36px rgba(179, 38, 66, 0.36); }
+.g-card.hidden { display: none; }
+
+/* Tokens & Dieline & Leaflet Showcase */
+.tokens-row {
+  display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+  background: rgba(30, 22, 38, 0.72); border: 1px solid rgba(229, 169, 59, 0.28);
+  border-radius: 20px; padding: 26px 18px;
+}
+.dl-preview-wrap {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px; align-items: start;
+}
+.dl-card {
+  background: #F4F0F8; color: #1B1221; border-radius: 18px; padding: 18px;
+  border: 2px solid rgba(229, 169, 59, 0.45); overflow: hidden; text-align: center;
+}
+.dl-card h3 { margin: 0 0 10px; font-size: 16px; color: #1E1626; }
+.dl-fit {
+  display: flex; justify-content: center; align-items: center; overflow: hidden;
+  padding: 6px 0;
+}
+.dl-fit .dl-cross-lid, .dl-fit .dl-cross-base {
+  transform: scale(0.46); transform-origin: center center;
+  margin: -42mm -42mm;
+}
+.lf-showcase {
+  display: flex; flex-direction: column; gap: 20px; align-items: center; overflow-x: auto; padding: 6px 0;
+}
+.lf-showcase-item {
+  background: rgba(30, 22, 38, 0.85); border: 1px solid rgba(229, 169, 59, 0.35);
+  border-radius: 16px; padding: 16px; max-width: 100%; overflow: hidden; text-align: center;
+}
+.lf-showcase-item .lf-bleed { transform: scale(0.95); transform-origin: center center; margin: -2mm -3.5mm; }
+.lf-label { font-size: 13px; font-weight: 800; color: var(--amber); margin-bottom: 10px; }
+
+/* ---- Inspect & Flip Modal ---- */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(9, 5, 12, 0.88); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+.modal-bg.open { display: flex; }
+.inspect-box {
+  background: var(--plum); border: 1.5px solid var(--amber); border-radius: 22px;
+  padding: 22px; max-width: 460px; width: 100%; text-align: center; position: relative;
+}
+.flip-stage { perspective: 950px; display: flex; justify-content: center; margin: 10px auto 16px; height: 82mm; align-items: center; }
+.flip-inner {
+  width: 74mm; height: 74mm; position: relative; transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
+}
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 4mm; overflow: hidden; }
+.flip-back { transform: rotateY(180deg); }
+.modal-close {
+  position: absolute; top: 12px; left: 12px; width: 34px; height: 34px;
+  border-radius: 50%; border: 1px solid var(--amber); background: var(--obs);
+  color: var(--amber); font-size: 18px; font-weight: 900; cursor: pointer; line-height: 1;
+}
+
+/* ---- Live Investigation Room Modal (غرفة التحقيق التفاعلية) ---- */
+.inv-box {
+  background: linear-gradient(180deg, #1E1626 0%, #130D16 100%);
+  border: 1.5px solid var(--amber); border-radius: 22px;
+  padding: 22px 22px 24px; max-width: 820px; width: 100%; max-height: 92vh;
+  overflow-y: auto; position: relative; color: var(--parch);
+}
+.inv-box h3 { font-family: 'Amiri', serif; font-size: 28px; color: var(--amber); margin: 0 0 4px; }
+.inv-sub { font-size: 13px; color: var(--silver); margin-bottom: 16px; }
+.inv-step-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.p-count-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(216,211,224,0.35);
+  background: var(--obs); color: var(--parch); font-family: inherit; font-weight: 900;
+  font-size: 15px; cursor: pointer;
+}
+.p-count-btn.active { background: var(--crim-hi); border-color: var(--amber); color: #fff; }
+.inv-grid-6 {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0;
+}
+.inv-loc {
+  background: var(--obs); border: 1.5px solid rgba(216,211,224,0.28); border-radius: 12px;
+  padding: 8px; text-align: center; position: relative;
+}
+.inv-loc.secret-hi { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(229,169,59,0.4); }
+.inv-loc-num {
+  position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--crim-hi); color: #fff; font-weight: 900; font-size: 12px;
+  display: flex; align-items: center; justify-content: center; border: 1px solid var(--amber);
+}
+.inv-loc img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 8px; background: #0C0810; display: block; margin-bottom: 6px; }
+.inv-loc-title { font-size: 11.5px; font-weight: 800; color: var(--parch); line-height: 1.3; }
+.inv-reveal-card {
+  background: var(--obs); border: 1.5px solid var(--amber); border-radius: 16px;
+  padding: 18px; text-align: center; margin: 12px 0;
+}
+.inv-reveal-card.intruder { border-color: var(--crim-hi); background: radial-gradient(circle, #4D1020, #130D16 78%); }
+.inv-timer-box {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  background: rgba(19, 13, 22, 0.9); border: 1.5px solid rgba(229,169,59,0.48);
+  border-radius: 14px; padding: 12px 16px; margin: 12px 0;
+}
+.timer-digits {
+  font-family: 'Cairo', monospace; font-size: 32px; font-weight: 900; color: var(--amber);
+  direction: ltr; min-width: 96px; text-align: center;
+}
+.timer-digits.warn { color: #FF5D7A; }
+.key-banner {
+  display: flex; align-items: center; gap: 12px; background: rgba(42, 59, 99, 0.35);
+  border: 1px solid var(--amber); border-radius: 12px; padding: 10px 14px; margin: 10px 0;
+}
+.key-banner img { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: var(--obs); flex-shrink: 0; }
+.accuse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+.acc-btn {
+  background: rgba(122,22,43,0.28); border: 1px solid rgba(229,169,59,0.4); color: var(--parch);
+  border-radius: 10px; padding: 8px 6px; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+.acc-btn:hover { background: var(--crim-hi); color: #fff; }
+.result-banner {
+  background: rgba(30, 107, 82, 0.28); border: 1.5px solid var(--amber);
+  border-radius: 14px; padding: 16px; margin-top: 14px; text-align: center;
+}
+
+footer {
+  border-top: 1px solid rgba(229, 169, 59, 0.25); padding: 28px 20px; text-align: center;
+  background: #0D0910; color: var(--silver); font-size: 13px;
+}
+
+/* ---- Strict Mobile Responsiveness (<= 900px & <= 600px) ---- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 26px 16px 24px; }
+  .stage-3d { --bx-scale: 0.78; min-height: 360px; }
+  .nav-links a { display: none; }
+  .inv-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .stage-3d { --bx-scale: 0.62; min-height: 310px; padding: 20px 8px 16px; }
+  .nav { padding: 8px 12px; }
+  .nav-logo-bg img { height: 28px; }
+  .nav-brand-txt b { font-size: 17px; }
+  .btn-cta { padding: 7px 12px; font-size: 12px; }
+  .lf-showcase-item .lf-bleed { transform: scale(0.56); margin: -16mm -32mm; }
+  .dl-fit .dl-cross-lid, .dl-fit .dl-cross-base { transform: scale(0.38); margin: -48mm -48mm; }
+  .gallery { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .g-card { transform: scale(0.86); margin-bottom: -8mm; }
+  .inv-box { padding: 16px 14px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo-bg"><img src="assets/asset_02.png" alt="عماد أفندي"></div>
+    <div class="nav-brand-txt"><b>الدخيل</b><span>ألعاب الأفندي • إصدار ٠٣</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#gallery">الكروت (٥٤)</a>
+    <a href="#tokens">التوكنز</a>
+    <a href="#box-dieline">العلبة</a>
+    <a href="#leaflet">كتيب القواعد</a>
+    <button class="btn-cta" onclick="openInvestigation()">غرفة التحقيق التفاعلية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="hero-badge">الإصدار ٠٣ • هوية Midnight Velvet Noir</div>
+    <h1>الدخيل</h1>
+    <div class="hero-tag">الكل عارف السر… إلا واحد بيمثّل!</div>
+    <p class="hero-desc">
+      لعبة خداع واستنتاج اجتماعي بدون مُنسّق — مبنية على <strong>مصفوفة الشفرة السرية (٣×٤)</strong> داخل علبة مربّعة فاخرة بغطاء منفصل.
+      اسمع الأسئلة بتركيز، قيس إجابات صحابك، واكشف مين بيمثّل إنه عارف المكان!
+    </p>
+    <div class="stat-row">
+      <div class="stat-pill"><b>٣–٨</b> لاعبين</div>
+      <div class="stat-pill"><b>١٢+</b> سنة</div>
+      <div class="stat-pill"><b>١٥–٣٠</b> دقيقة</div>
+      <div class="stat-pill"><b>٥٤</b> كارت مربّع</div>
+      <div class="stat-pill"><b>٨</b> توكنز شمع</div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-cta" onclick="openInvestigation()">ابدأ غرفة التحقيق التفاعلية</button>
+      <button class="btn-ghost" onclick="toggleLid()">افتح / اقفل الغطاء</button>
+      <a href="#gallery" class="btn-ghost" style="text-decoration:none;display:inline-flex;align-items:center">تصفّح الـ ٥٤ كارت</a>
+    </div>
+  </div>
+
+  <div class="stage-3d" id="stage3d">
+    <div class="bx-scaler">
+      <div class="bx-pivot" id="boxPivot">
+        <!-- Inner Base (102x102x25mm) -->
+        <div class="bx-base">
+          <div class="bx-face b-floor">
+            <div class="b-cradle">
+              <div class="b-stack"><img loading="lazy" decoding="async" src="assets/asset_03.jpg" alt="كروت الدخيل"></div>
+              <div class="b-tk-col">
+                <div class="b-tk-mini">١</div>
+                <div class="b-tk-mini">٤</div>
+                <div class="b-tk-mini em">المحقق</div>
+              </div>
+            </div>
+          </div>
+          <div class="bx-face b-n"></div>
+          <div class="bx-face b-s"></div>
+          <div class="bx-face b-e"></div>
+          <div class="bx-face b-w"></div>
+        </div>
+        <!-- Outer Lift-Off Lid (106x106x26mm) -->
+        <div class="bx-lid" id="boxLid">
+          <div class="bx-face l-top">
+            <div class="lid-hero-inner" style="padding:4.5mm">
+              <div class="lid-logo-chip"><img src="assets/asset_02.png" alt="عماد أفندي"></div>
+              <div class="lid-hero-frame"><img src="assets/asset_04.jpg" alt="غلاف الدخيل"></div>
+              <div style="text-align:center">
+                <div class="lid-title">الدخيل</div>
+                <div class="lid-tag">الكل عارف السر… إلا واحد بيمثّل!</div>
+              </div>
+              <div class="lid-spec-strip"><span>٣–٨ لاعبين</span><span>•</span><span>١٢+ سنة</span><span>•</span><span>١٥–٣٠ دقيقة</span></div>
+            </div>
+          </div>
+          <div class="bx-face l-n"></div>
+          <div class="bx-face l-s">الدخيل • ألعاب الأفندي</div>
+          <div class="bx-face l-e"></div>
+          <div class="bx-face l-w"></div>
+        </div>
+      </div>
+    </div>
+    <div class="stage-controls">
+      <button class="btn-cta" id="lidToggleBtn" onclick="toggleLid()">افتح الغطاء</button>
+      <button class="btn-ghost" onclick="resetBoxView()">إعادة الزاوية</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="gallery">
+    <div class="sec-head">
+      <h2>معرض الكروت المربّعة (٥٤ كارت)</h2>
+      <p>مقاس ٧٤×٧٤ مم مع أركان دائرية ٤ مم ورسومات مربّعة ١:١ كاملة ١٠٠٪ بدون قص. اضغط على أي كارت لتكبيره وقلبه على الظهر!</p>
+    </div>
+    <div class="filters">
+      <button class="f-btn active" onclick="filterCards('all', this)">الكل ٥٤</button>
+      <button class="f-btn" onclick="filterCards('roles', this)">الأدوار ٨</button>
+      <button class="f-btn" onclick="filterCards('locations', this)">الأماكن ٣٠</button>
+      <button class="f-btn" onclick="filterCards('keys', this)">مفاتيح الجولة ١٢</button>
+      <button class="f-btn" onclick="filterCards('guide', this)">إرشاد وملف ٤</button>
+    </div>
+    <div class="gallery" id="cardGallery">
+      <div class="g-card" data-code="T00" data-cat="guide" onclick="inspectCard('T00')" role="button" tabindex="0" aria-label="معاينة الكارت T00"><div class="card-trim-clip">
+        <div class="card-bleed card-T" data-code="T00">
+          <div class="card-inner">
+            <span class="t-top-badge">ملف قضية رقم ٠٣ • ألعاب الأفندي</span>
+            <div class="t-logo-wrap"><img src="assets/asset_02.png" alt="عماد أفندي"></div>
+            <div>
+              <div class="t-title">الدخيل</div>
+              <div class="t-tag">الكل عارف السر… إلا واحد بيمثّل!</div>
+            </div>
+            <div class="t-mid">
+              <div class="t-meta">
+                <div><b>اللاعبين:</b> ٣–٨ لاعبين</div>
+                <div><b>الوقت:</b> ١٥–٣٠ دقيقة</div>
+                <div><b>المحتوى:</b> ٥٤ كارت + ٨ توكنز</div>
+                <div><b>امسح الكود:</b> منيو عماد أفندي</div>
+              </div>
+              <div class="t-qr-box"><img src="assets/asset_05.svg" alt="QR"></div>
+            </div>
+            <div class="t-foot"><span>عماد أفندي كافيه • كفر الشيخ</span><span>T00 • ١٢+ سنة</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="R01" data-cat="roles" onclick="inspectCard('R01')" role="button" tabindex="0" aria-label="معاينة الكارت R01"><div class="card-trim-clip">
+            <div class="card-bleed card-R is-intruder" data-code="R01">
+              <div class="card-inner">
+                <div class="r-hdr">
+                  <div class="r-name-wrap">
+                    <span class="r-code">R01</span>
+                    <div class="r-title">الدخيل</div>
+                  </div>
+                  <span class="r-badge intruder"><svg viewBox="0 0 24 24" class="tiny-ico" fill="currentColor"><path d="M12 5C8.5 5 5 5.6 2.5 7.2c-.3 5.8 2.8 10.8 9.5 11.8 6.7-1 9.8-6 9.5-11.8C19 5.6 15.5 5 12 5zM8.5 11.8c-1.1 0-2-.6-2.4-1.4 1-.6 2.2-.8 3.3-.4.5.2.9.6 1.1 1.1-.6.5-1.3.7-2 .7zm7 0c-.7 0-1.4-.2-2-.7.2-.5.6-.9 1.1-1.1 1.1-.4 2.3-.2 3.3.4-.4.8-1.3 1.4-2.4 1.4z"/></svg><span>بدون مصفوفة!</span></span>
+                </div>
+                <div class="r-intruder-mid">
+                  <div class="r-intruder-art"><img loading="lazy" decoding="async" src="assets/asset_03.jpg" alt="الدخيل"></div>
+                  <div class="r-intruder-warn">
+                    أنت الوحيد اللي مش عارف المكان السري!
+                    <div style="margin-top:1.4mm;font-size:5.7pt;color:#FFD3DB;font-weight:600">
+                      ممنوع تعرف المكان من الكروت — شغّلك كله تمثيل، تركيز، وخداع ذكي!
+                    </div>
+                  </div>
+                </div>
+                <div class="r-tips">
+                  <div class="r-tips-ttl">تكتيكات الدخيل السريعة:</div>
+                  <ul><li>اسمع أول سؤالين بهدوء وخُد خيوط من ردود غيرك.</li><li>جاوب بثقة وإجابة عامة تنفع لأكتر من مكان في القائمة.</li><li>لو اتكشفت، ليك محاولة أخيرة لتخمين المكان والفوز!</li></ul>
+                </div>
+                <div class="r-foot"><span>أخفِ هذا الكارت عن الجميع</span><span>الدخيل • عماد أفندي</span></div>
+              </div>
+            </div></div></div><div class="g-card" data-code="R02" data-cat="roles" onclick="inspectCard('R02')" role="button" tabindex="0" aria-label="معاينة الكارت R02"><div class="card-trim-clip">
+        <div class="card-bleed card-R" data-code="R02">
+          <div class="card-inner">
+            <div class="r-hdr">
+              <div class="r-name-wrap">
+                <span class="r-code">R02</span>
+                <div class="r-title">المحقق</div>
+              </div>
+              <span class="r-badge detective"><svg viewBox="0 0 24 24" class="tiny-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.4 9.5-7 11-3.6-1.5-7-6-7-11V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>درع كسر التعادل</span></span>
+            </div>
+            <div class="r-mid">
+              <div class="r-art-box"><img loading="lazy" decoding="async" src="assets/asset_06.jpg" alt="المحقق"></div>
+              <div class="r-power">
+                <div class="r-power-lbl">قدرة المحقق:</div>
+                عند التعادل في التصويت، صوتك + توكن «حكم المحقق» يحسم الاتهام.
+              </div>
+            </div>
+            <div class="mx-wrap"><div class="mx-title">مصفوفة الشفرة السرية (اقطع مفتاح الجولة مع العمود)</div><table class="mx-tbl"><thead><tr><th>الرمز</th><th>أ</th><th>ب</th><th>ج</th></tr></thead><tbody><tr><th><span class="suit-cell" style="color:#9A6915"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان</span></span></th><td>١</td><td>٤</td><td>٢</td></tr><tr><th><span class="suit-cell" style="color:#2A3B63"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح</span></span></th><td>٥</td><td>٢</td><td>٦</td></tr><tr><th><span class="suit-cell" style="color:#1E6B52"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة</span></span></th><td>٣</td><td>٦</td><td>١</td></tr><tr><th><span class="suit-cell" style="color:#7A162B"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع</span></span></th><td>٤</td><td>٣</td><td>٥</td></tr></tbody></table></div>
+            <div class="r-foot"><span>أخفِ دورك ولا تذكر الرقم بصوت عالي</span><span>الدخيل • عماد أفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="R03" data-cat="roles" onclick="inspectCard('R03')" role="button" tabindex="0" aria-label="معاينة الكارت R03"><div class="card-trim-clip">
+        <div class="card-bleed card-R" data-code="R03">
+          <div class="card-inner">
+            <div class="r-hdr">
+              <div class="r-name-wrap">
+                <span class="r-code">R03</span>
+                <div class="r-title">الباريستا الليلي</div>
+              </div>
+              <span class="r-badge "><span>شاهد موثوق</span></span>
+            </div>
+            <div class="r-mid">
+              <div class="r-art-box"><img loading="lazy" decoding="async" src="assets/asset_07.jpg" alt="الباريستا الليلي"></div>
+              <div class="r-power">
+                <div class="r-power-lbl">تلميح الدور:</div>
+                عينك على التفاصيل الهادية — اسأل عن الريحة أو المزاج أو الضيوف.
+              </div>
+            </div>
+            <div class="mx-wrap"><div class="mx-title">مصفوفة الشفرة السرية (اقطع مفتاح الجولة مع العمود)</div><table class="mx-tbl"><thead><tr><th>الرمز</th><th>أ</th><th>ب</th><th>ج</th></tr></thead><tbody><tr><th><span class="suit-cell" style="color:#9A6915"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان</span></span></th><td>١</td><td>٤</td><td>٢</td></tr><tr><th><span class="suit-cell" style="color:#2A3B63"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح</span></span></th><td>٥</td><td>٢</td><td>٦</td></tr><tr><th><span class="suit-cell" style="color:#1E6B52"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة</span></span></th><td>٣</td><td>٦</td><td>١</td></tr><tr><th><span class="suit-cell" style="color:#7A162B"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع</span></span></th><td>٤</td><td>٣</td><td>٥</td></tr></tbody></table></div>
+            <div class="r-foot"><span>أخفِ دورك ولا تذكر الرقم بصوت عالي</span><span>الدخيل • عماد أفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="R04" data-cat="roles" onclick="inspectCard('R04')" role="button" tabindex="0" aria-label="معاينة الكارت R04"><div class="card-trim-clip">
+        <div class="card-bleed card-R" data-code="R04">
+          <div class="card-inner">
+            <div class="r-hdr">
+              <div class="r-name-wrap">
+                <span class="r-code">R04</span>
+                <div class="r-title">الصحفية</div>
+              </div>
+              <span class="r-badge "><span>شاهد موثوق</span></span>
+            </div>
+            <div class="r-mid">
+              <div class="r-art-box"><img loading="lazy" decoding="async" src="assets/asset_08.jpg" alt="الصحفية"></div>
+              <div class="r-power">
+                <div class="r-power-lbl">تلميح الدور:</div>
+                اسأل أسئلة مفتوحة بتكشف التناقض من غير ما تحرق المكان.
+              </div>
+            </div>
+            <div class="mx-wrap"><div class="mx-title">مصفوفة الشفرة السرية (اقطع مفتاح الجولة مع العمود)</div><table class="mx-tbl"><thead><tr><th>الرمز</th><th>أ</th><th>ب</th><th>ج</th></tr></thead><tbody><tr><th><span class="suit-cell" style="color:#9A6915"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان</span></span></th><td>١</td><td>٤</td><td>٢</td></tr><tr><th><span class="suit-cell" style="color:#2A3B63"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح</span></span></th><td>٥</td><td>٢</td><td>٦</td></tr><tr><th><span class="suit-cell" style="color:#1E6B52"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة</span></span></th><td>٣</td><td>٦</td><td>١</td></tr><tr><th><span class="suit-cell" style="color:#7A162B"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع</span></span></th><td>٤</td><td>٣</td><td>٥</td></tr></tbody></table></div>
+            <div class="r-foot"><span>أخفِ دورك ولا تذكر الرقم بصوت عالي</span><span>الدخيل • عماد أفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="R05" data-cat="roles" onclick="inspectCard('R05')" role="button" tabindex="0" aria-label="معاينة الكارت R05"><div class="card-trim-clip">
+        <div class="card-bleed card-R" data-code="R05">
+          <div class="card-inner">
+            <div class="r-hdr">
+              <div class="r-name-wrap">
+                <span class="r-code">R05</span>
+                <div class="r-title">قبطان النيل</div>
+              </div>
+              <span class="r-badge "><span>شاهد موثوق</span></span>
+            </div>
+            <div class="r-mid">
+              <div class="r-art-box"><img loading="lazy" decoding="async" src="assets/asset_09.jpg" alt="قبطان النيل"></div>
+              <div class="r-power">
+                <div class="r-power-lbl">تلميح الدور:</div>
+                دبّر أسئلتك حولين الصوت والملمس والهوا في المكان السري.
+              </div>
+            </div>
+            <div class="mx-wrap"><div class="mx-title">مصفوفة الشفرة السرية (اقطع مفتاح الجولة مع العمود)</div><table class="mx-tbl"><thead><tr><th>الرمز</th><th>أ</th><th>ب</th><th>ج</th></tr></thead><tbody><tr><th><span class="suit-cell" style="color:#9A6915"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان</span></span></th><td>١</td><td>٤</td><td>٢</td></tr><tr><th><span class="suit-cell" style="color:#2A3B63"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح</span></span></th><td>٥</td><td>٢</td><td>٦</td></tr><tr><th><span class="suit-cell" style="color:#1E6B52"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة</span></span></th><td>٣</td><td>٦</td><td>١</td></tr><tr><th><span class="suit-cell" style="color:#7A162B"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع</span></span></th><td>٤</td><td>٣</td><td>٥</td></tr></tbody></table></div>
+            <div class="r-foot"><span>أخفِ دورك ولا تذكر الرقم بصوت عالي</span><span>الدخيل • عماد أفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="R06" data-cat="roles" onclick="inspectCard('R06')" role="button" tabindex="0" aria-label="معاينة الكارت R06"><div class="card-trim-clip">
+        <div class="card-bleed card-R" data-code="R06">
+          <div class="card-inner">
+            <div class="r-hdr">
+              <div class="r-name-wrap">
+                <span class="r-code">R06</span>
+                <div class="r-title">الساعاتي</div>
+              </div>
+              <span class="r-badge "><span>شاهد موثوق</span></span>
+            </div>
+            <div class="r-mid">
+              <div class="r-art-box"><img loading="lazy" decoding="async" src="assets/asset_10.jpg" alt="الساعاتي"></div>
+              <div class="r-power">
+                <div class="r-power-lbl">تلميح الدور:</div>
+                راقب توقيت الردود — اللي بيسكت زيادة غالباً بيدبّر إجابة!
+              </div>
+            </div>
+            <div class="mx-wrap"><div class="mx-title">مصفوفة الشفرة السرية (اقطع مفتاح الجولة مع العمود)</div><table class="mx-tbl"><thead><tr><th>الرمز</th><th>أ</th><th>ب</th><th>ج</th></tr></thead><tbody><tr><th><span class="suit-cell" style="color:#9A6915"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان</span></span></th><td>١</td><td>٤</td><td>٢</td></tr><tr><th><span class="suit-cell" style="color:#2A3B63"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح</span></span></th><td>٥</td><td>٢</td><td>٦</td></tr><tr><th><span class="suit-cell" style="color:#1E6B52"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة</span></span></th><td>٣</td><td>٦</td><td>١</td></tr><tr><th><span class="suit-cell" style="color:#7A162B"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع</span></span></th><td>٤</td><td>٣</td><td>٥</td></tr></tbody></table></div>
+            <div class="r-foot"><span>أخفِ دورك ولا تذكر الرقم بصوت عالي</span><span>الدخيل • عماد أفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="R07" data-cat="roles" onclick="inspectCard('R07')" role="button" tabindex="0" aria-label="معاينة الكارت R07"><div class="card-trim-clip">
+        <div class="card-bleed card-R" data-code="R07">
+          <div class="card-inner">
+            <div class="r-hdr">
+              <div class="r-name-wrap">
+                <span class="r-code">R07</span>
+                <div class="r-title">المخرج السينمائي</div>
+              </div>
+              <span class="r-badge "><span>شاهد موثوق</span></span>
+            </div>
+            <div class="r-mid">
+              <div class="r-art-box"><img loading="lazy" decoding="async" src="assets/asset_11.jpg" alt="المخرج السينمائي"></div>
+              <div class="r-power">
+                <div class="r-power-lbl">تلميح الدور:</div>
+                تخيّل المشهد بعين الكاميرا واسأل عن زاوية أو حركة غير متوقعة.
+              </div>
+            </div>
+            <div class="mx-wrap"><div class="mx-title">مصفوفة الشفرة السرية (اقطع مفتاح الجولة مع العمود)</div><table class="mx-tbl"><thead><tr><th>الرمز</th><th>أ</th><th>ب</th><th>ج</th></tr></thead><tbody><tr><th><span class="suit-cell" style="color:#9A6915"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان</span></span></th><td>١</td><td>٤</td><td>٢</td></tr><tr><th><span class="suit-cell" style="color:#2A3B63"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح</span></span></th><td>٥</td><td>٢</td><td>٦</td></tr><tr><th><span class="suit-cell" style="color:#1E6B52"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة</span></span></th><td>٣</td><td>٦</td><td>١</td></tr><tr><th><span class="suit-cell" style="color:#7A162B"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع</span></span></th><td>٤</td><td>٣</td><td>٥</td></tr></tbody></table></div>
+            <div class="r-foot"><span>أخفِ دورك ولا تذكر الرقم بصوت عالي</span><span>الدخيل • عماد أفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="R08" data-cat="roles" onclick="inspectCard('R08')" role="button" tabindex="0" aria-label="معاينة الكارت R08"><div class="card-trim-clip">
+        <div class="card-bleed card-R" data-code="R08">
+          <div class="card-inner">
+            <div class="r-hdr">
+              <div class="r-name-wrap">
+                <span class="r-code">R08</span>
+                <div class="r-title">الرحّالة</div>
+              </div>
+              <span class="r-badge "><span>شاهد موثوق</span></span>
+            </div>
+            <div class="r-mid">
+              <div class="r-art-box"><img loading="lazy" decoding="async" src="assets/asset_12.jpg" alt="الرحّالة"></div>
+              <div class="r-power">
+                <div class="r-power-lbl">تلميح الدور:</div>
+                قارن المكان بأماكن تانية بحذر عشان تمتحن الدخيل.
+              </div>
+            </div>
+            <div class="mx-wrap"><div class="mx-title">مصفوفة الشفرة السرية (اقطع مفتاح الجولة مع العمود)</div><table class="mx-tbl"><thead><tr><th>الرمز</th><th>أ</th><th>ب</th><th>ج</th></tr></thead><tbody><tr><th><span class="suit-cell" style="color:#9A6915"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان</span></span></th><td>١</td><td>٤</td><td>٢</td></tr><tr><th><span class="suit-cell" style="color:#2A3B63"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح</span></span></th><td>٥</td><td>٢</td><td>٦</td></tr><tr><th><span class="suit-cell" style="color:#1E6B52"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة</span></span></th><td>٣</td><td>٦</td><td>١</td></tr><tr><th><span class="suit-cell" style="color:#7A162B"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع</span></span></th><td>٤</td><td>٣</td><td>٥</td></tr></tbody></table></div>
+            <div class="r-foot"><span>أخفِ دورك ولا تذكر الرقم بصوت عالي</span><span>الدخيل • عماد أفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L01" data-cat="locations" onclick="inspectCard('L01')" role="button" tabindex="0" aria-label="معاينة الكارت L01"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L01">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L01</span>
+              <div class="l-title">ترابيزة الركن في عماد أفندي</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_13.jpg" alt="ترابيزة الركن في عماد أفندي"></div>
+            <div class="l-clues"><span class="clue-chip">إسبريسو</span><span class="clue-chip">ضحك خافت</span><span class="clue-chip">كروت سرية</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L02" data-cat="locations" onclick="inspectCard('L02')" role="button" tabindex="0" aria-label="معاينة الكارت L02"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L02">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L02</span>
+              <div class="l-title">محطة مصر بالليل</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_14.jpg" alt="محطة مصر بالليل"></div>
+            <div class="l-clues"><span class="clue-chip">صفارة قطر</span><span class="clue-chip">شنط سفر</span><span class="clue-chip">ساعة قديمة</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L03" data-cat="locations" onclick="inspectCard('L03')" role="button" tabindex="0" aria-label="معاينة الكارت L03"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L03">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L03</span>
+              <div class="l-title">مركب نيلي في الضباب</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_15.jpg" alt="مركب نيلي في الضباب"></div>
+            <div class="l-clues"><span class="clue-chip">موج هادي</span><span class="clue-chip">فانوس أصفر</span><span class="clue-chip">مجداف</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L04" data-cat="locations" onclick="inspectCard('L04')" role="button" tabindex="0" aria-label="معاينة الكارت L04"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L04">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L04</span>
+              <div class="l-title">شاطئ بلطيم وقت الفجر</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_16.jpg" alt="شاطئ بلطيم وقت الفجر"></div>
+            <div class="l-clues"><span class="clue-chip">رمل بارد</span><span class="clue-chip">شاي ع الفحم</span><span class="clue-chip">نورس</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L05" data-cat="locations" onclick="inspectCard('L05')" role="button" tabindex="0" aria-label="معاينة الكارت L05"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L05">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L05</span>
+              <div class="l-title">خان الخليلي ساعة المغرب</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_17.jpg" alt="خان الخليلي ساعة المغرب"></div>
+            <div class="l-clues"><span class="clue-chip">نحاس لامع</span><span class="clue-chip">ريحة بخور</span><span class="clue-chip">فوانيس</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L06" data-cat="locations" onclick="inspectCard('L06')" role="button" tabindex="0" aria-label="معاينة الكارت L06"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L06">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L06</span>
+              <div class="l-title">دار سينما كلاسيكية</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_18.jpg" alt="دار سينما كلاسيكية"></div>
+            <div class="l-clues"><span class="clue-chip">مخمل أحمر</span><span class="clue-chip">فشار</span><span class="clue-chip">شاشة كبيرة</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L07" data-cat="locations" onclick="inspectCard('L07')" role="button" tabindex="0" aria-label="معاينة الكارت L07"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L07">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L07</span>
+              <div class="l-title">مكتبة الإسكندرية القديمة</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_19.jpg" alt="مكتبة الإسكندرية القديمة"></div>
+            <div class="l-clues"><span class="clue-chip">لفائف ورق</span><span class="clue-chip">همس</span><span class="clue-chip">قناديل زيت</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L08" data-cat="locations" onclick="inspectCard('L08')" role="button" tabindex="0" aria-label="معاينة الكارت L08"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L08">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L08</span>
+              <div class="l-title">سطح عمارة في وسط البلد</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_20.jpg" alt="سطح عمارة في وسط البلد"></div>
+            <div class="l-clues"><span class="clue-chip">حبال غسيل</span><span class="clue-chip">سما ليل</span><span class="clue-chip">كراسي قش</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L09" data-cat="locations" onclick="inspectCard('L09')" role="button" tabindex="0" aria-label="معاينة الكارت L09"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L09">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L09</span>
+              <div class="l-title">قطار النوم المتجه لأسوان</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_21.jpg" alt="قطار النوم المتجه لأسوان"></div>
+            <div class="l-clues"><span class="clue-chip">كابينة ضيقة</span><span class="clue-chip">شباك بيجري</span><span class="clue-chip">شاي</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L10" data-cat="locations" onclick="inspectCard('L10')" role="button" tabindex="0" aria-label="معاينة الكارت L10"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L10">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L10</span>
+              <div class="l-title">متحف الآثار ليلاً</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_22.jpg" alt="متحف الآثار ليلاً"></div>
+            <div class="l-clues"><span class="clue-chip">تماثيل</span><span class="clue-chip">كشاف</span><span class="clue-chip">صدى خطوات</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L11" data-cat="locations" onclick="inspectCard('L11')" role="button" tabindex="0" aria-label="معاينة الكارت L11"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L11">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L11</span>
+              <div class="l-title">كواليس مسرح كوميدي</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_23.jpg" alt="كواليس مسرح كوميدي"></div>
+            <div class="l-clues"><span class="clue-chip">ستارة تقيلة</span><span class="clue-chip">أزياء</span><span class="clue-chip">ميكروفون</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L12" data-cat="locations" onclick="inspectCard('L12')" role="button" tabindex="0" aria-label="معاينة الكارت L12"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L12">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L12</span>
+              <div class="l-title">مطبخ مطعم فاخر</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_24.jpg" alt="مطبخ مطعم فاخر"></div>
+            <div class="l-clues"><span class="clue-chip">لهب عالي</span><span class="clue-chip">طاسات</span><span class="clue-chip">توابل</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L13" data-cat="locations" onclick="inspectCard('L13')" role="button" tabindex="0" aria-label="معاينة الكارت L13"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L13">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L13</span>
+              <div class="l-title">صالون حلاقة شعبي</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_25.jpg" alt="صالون حلاقة شعبي"></div>
+            <div class="l-clues"><span class="clue-chip">مراية واسعة</span><span class="clue-chip">فوطة سخنة</span><span class="clue-chip">مقص</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L14" data-cat="locations" onclick="inspectCard('L14')" role="button" tabindex="0" aria-label="معاينة الكارت L14"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L14">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L14</span>
+              <div class="l-title">مرسم فنان تشكيلي</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_26.jpg" alt="مرسم فنان تشكيلي"></div>
+            <div class="l-clues"><span class="clue-chip">ألوان زيت</span><span class="clue-chip">حامل لوح</span><span class="clue-chip">إضاءة نافذة</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L15" data-cat="locations" onclick="inspectCard('L15')" role="button" tabindex="0" aria-label="معاينة الكارت L15"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L15">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L15</span>
+              <div class="l-title">عيادة دكتور أسنان</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_27.jpg" alt="عيادة دكتور أسنان"></div>
+            <div class="l-clues"><span class="clue-chip">ضوء قوي</span><span class="clue-chip">كرسي جلد</span><span class="clue-chip">صوت جهاز</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L16" data-cat="locations" onclick="inspectCard('L16')" role="button" tabindex="0" aria-label="معاينة الكارت L16"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L16">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L16</span>
+              <div class="l-title">استوديو إذاعة راديو</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_28.jpg" alt="استوديو إذاعة راديو"></div>
+            <div class="l-clues"><span class="clue-chip">عازل صوت</span><span class="clue-chip">لمبة حمرا</span><span class="clue-chip">مايك</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L17" data-cat="locations" onclick="inspectCard('L17')" role="button" tabindex="0" aria-label="معاينة الكارت L17"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L17">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L17</span>
+              <div class="l-title">معرض سيارات فخمة</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_29.jpg" alt="معرض سيارات فخمة"></div>
+            <div class="l-clues"><span class="clue-chip">إضاءة بيضا</span><span class="clue-chip">جلد طبيعي</span><span class="clue-chip">مفتاح ذكي</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L18" data-cat="locations" onclick="inspectCard('L18')" role="button" tabindex="0" aria-label="معاينة الكارت L18"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L18">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L18</span>
+              <div class="l-title">سوق السمك الصبح بدري</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_30.jpg" alt="سوق السمك الصبح بدري"></div>
+            <div class="l-clues"><span class="clue-chip">تلج مجروش</span><span class="clue-chip">نداهة</span><span class="clue-chip">صناديق</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L19" data-cat="locations" onclick="inspectCard('L19')" role="button" tabindex="0" aria-label="معاينة الكارت L19"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L19">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L19</span>
+              <div class="l-title">مطار القاهرة — صالة السفر</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_31.jpg" alt="مطار القاهرة — صالة السفر"></div>
+            <div class="l-clues"><span class="clue-chip">شاشات مواعيد</span><span class="clue-chip">بوابات</span><span class="clue-chip">عربيات شنط</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L20" data-cat="locations" onclick="inspectCard('L20')" role="button" tabindex="0" aria-label="معاينة الكارت L20"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L20">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L20</span>
+              <div class="l-title">قلعة قايتباي على البحر</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_32.jpg" alt="قلعة قايتباي على البحر"></div>
+            <div class="l-clues"><span class="clue-chip">حجر عتيق</span><span class="clue-chip">رشاش موجة</span><span class="clue-chip">مدفع</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L21" data-cat="locations" onclick="inspectCard('L21')" role="button" tabindex="0" aria-label="معاينة الكارت L21"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L21">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L21</span>
+              <div class="l-title">مخيم صحراوي في سيوة</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_33.jpg" alt="مخيم صحراوي في سيوة"></div>
+            <div class="l-clues"><span class="clue-chip">نجوم واضحة</span><span class="clue-chip">نار مخيم</span><span class="clue-chip">خيمة</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L22" data-cat="locations" onclick="inspectCard('L22')" role="button" tabindex="0" aria-label="معاينة الكارت L22"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L22">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L22</span>
+              <div class="l-title">معمل كيمياء في الجامعة</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_34.jpg" alt="معمل كيمياء في الجامعة"></div>
+            <div class="l-clues"><span class="clue-chip">دوارق زجاج</span><span class="clue-chip">بالطو أبيض</span><span class="clue-chip">بخار</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L23" data-cat="locations" onclick="inspectCard('L23')" role="button" tabindex="0" aria-label="معاينة الكارت L23"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L23">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L23</span>
+              <div class="l-title">سيرك متنقل بالليل</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_35.jpg" alt="سيرك متنقل بالليل"></div>
+            <div class="l-clues"><span class="clue-chip">خيمة مقلمة</span><span class="clue-chip">أضواء</span><span class="clue-chip">طبول</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L24" data-cat="locations" onclick="inspectCard('L24')" role="button" tabindex="0" aria-label="معاينة الكارت L24"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L24">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L24</span>
+              <div class="l-title">أوتيل ٥ نجوم — الريسبشن</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_36.jpg" alt="أوتيل ٥ نجوم — الريسبشن"></div>
+            <div class="l-clues"><span class="clue-chip">جرس فضي</span><span class="clue-chip">رخام لامع</span><span class="clue-chip">شنط فاخرة</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L25" data-cat="locations" onclick="inspectCard('L25')" role="button" tabindex="0" aria-label="معاينة الكارت L25"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L25">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L25</span>
+              <div class="l-title">جيم رياضي الساعة ٩ بالليل</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_37.jpg" alt="جيم رياضي الساعة ٩ بالليل"></div>
+            <div class="l-clues"><span class="clue-chip">دمبلز</span><span class="clue-chip">مرايات</span><span class="clue-chip">موسيقى عالية</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L26" data-cat="locations" onclick="inspectCard('L26')" role="button" tabindex="0" aria-label="معاينة الكارت L26"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L26">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L26</span>
+              <div class="l-title">استاد كورة وقت ضربة جزاء</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_38.jpg" alt="استاد كورة وقت ضربة جزاء"></div>
+            <div class="l-clues"><span class="clue-chip">صفارة حكم</span><span class="clue-chip">جماهير</span><span class="clue-chip">كشافات</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L27" data-cat="locations" onclick="inspectCard('L27')" role="button" tabindex="0" aria-label="معاينة الكارت L27"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L27">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L27</span>
+              <div class="l-title">محل تحف وأنتيكات</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_39.jpg" alt="محل تحف وأنتيكات"></div>
+            <div class="l-clues"><span class="clue-chip">ساعات حائط</span><span class="clue-chip">تراب ناعم</span><span class="clue-chip">مفاتيح قديمة</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L28" data-cat="locations" onclick="inspectCard('L28')" role="button" tabindex="0" aria-label="معاينة الكارت L28"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L28">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L28</span>
+              <div class="l-title">مخبز عيش بلدي الفجر</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_40.jpg" alt="مخبز عيش بلدي الفجر"></div>
+            <div class="l-clues"><span class="clue-chip">فرن سخن</span><span class="clue-chip">دقيق</span><span class="clue-chip">ريحة خميرة</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L29" data-cat="locations" onclick="inspectCard('L29')" role="button" tabindex="0" aria-label="معاينة الكارت L29"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L29">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L29</span>
+              <div class="l-title">أسانسير عطلان بين دورين</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_41.jpg" alt="أسانسير عطلان بين دورين"></div>
+            <div class="l-clues"><span class="clue-chip">ضوء متقطع</span><span class="clue-chip">مراية ضيقة</span><span class="clue-chip">جرس إنذار</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="L30" data-cat="locations" onclick="inspectCard('L30')" role="button" tabindex="0" aria-label="معاينة الكارت L30"><div class="card-trim-clip">
+        <div class="card-bleed card-L" data-code="L30">
+          <div class="card-inner">
+            <div class="l-hdr">
+              <span class="l-code">L30</span>
+              <div class="l-title">سفينة رحلات في البحر الأحمر</div>
+            </div>
+            <div class="l-art-frame"><img loading="lazy" decoding="async" src="assets/asset_42.jpg" alt="سفينة رحلات في البحر الأحمر"></div>
+            <div class="l-clues"><span class="clue-chip">سطح خشب</span><span class="clue-chip">سترات نجاة</span><span class="clue-chip">أفق أزرق</span></div>
+            <div class="l-foot"><span>كارت مكان • صفه مع ١–٦</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M01" data-cat="keys" onclick="inspectCard('M01')" role="button" tabindex="0" aria-label="معاينة الكارت M01"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M01" style="--suit-color:#9A6915;--suit-tint:#FAF2DE">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان • أ</span></span>
+              <span class="m-code">M01</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_43.jpg" alt="فنجان"></div>
+                <div>
+                  <div class="m-title">صمت البداية</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «فنجان» مع عمود «أ» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">أول سؤال بالإشارة من غير كلام!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M02" data-cat="keys" onclick="inspectCard('M02')" role="button" tabindex="0" aria-label="معاينة الكارت M02"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M02" style="--suit-color:#9A6915;--suit-tint:#FAF2DE">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان • ب</span></span>
+              <span class="m-code">M02</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_43.jpg" alt="فنجان"></div>
+                <div>
+                  <div class="m-title">السؤال المقلوب</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «فنجان» مع عمود «ب» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">اللي يتسأل له الحق يرد بسؤال مضاد قبل ما يجاوب!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M03" data-cat="keys" onclick="inspectCard('M03')" role="button" tabindex="0" aria-label="معاينة الكارت M03"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M03" style="--suit-color:#9A6915;--suit-tint:#FAF2DE">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1 .8 1.4.8 2.2M12 4.5c0 1 .8 1.4.8 2.5"/></svg><span>فنجان • ج</span></span>
+              <span class="m-code">M03</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_43.jpg" alt="فنجان"></div>
+                <div>
+                  <div class="m-title">كلمة واحدة</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «فنجان» مع عمود «ج» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">كل الإجابات في الجولة دي كلمة واحدة بس!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M04" data-cat="keys" onclick="inspectCard('M04')" role="button" tabindex="0" aria-label="معاينة الكارت M04"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M04" style="--suit-color:#2A3B63;--suit-tint:#EDF1F9">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح • أ</span></span>
+              <span class="m-code">M04</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_44.jpg" alt="مفتاح"></div>
+                <div>
+                  <div class="m-title">البرهان المزدوج</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «مفتاح» مع عمود «أ» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">كل إجابة تقول ميزة وخطر في المكان!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M05" data-cat="keys" onclick="inspectCard('M05')" role="button" tabindex="0" aria-label="معاينة الكارت M05"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M05" style="--suit-color:#2A3B63;--suit-tint:#EDF1F9">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح • ب</span></span>
+              <span class="m-code">M05</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_44.jpg" alt="مفتاح"></div>
+                <div>
+                  <div class="m-title">التحقيق السريع</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «مفتاح» مع عمود «ب» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">وقت التحقيق دقيقتين بس بدل ٣ دقايق!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M06" data-cat="keys" onclick="inspectCard('M06')" role="button" tabindex="0" aria-label="معاينة الكارت M06"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M06" style="--suit-color:#2A3B63;--suit-tint:#EDF1F9">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/></svg><span>مفتاح • ج</span></span>
+              <span class="m-code">M06</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_44.jpg" alt="مفتاح"></div>
+                <div>
+                  <div class="m-title">همسة الشك</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «مفتاح» مع عمود «ج» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">قبل التصويت الكل يغمض ٣ ثواني وبعدين يشاور فجأة!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M07" data-cat="keys" onclick="inspectCard('M07')" role="button" tabindex="0" aria-label="معاينة الكارت M07"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M07" style="--suit-color:#1E6B52;--suit-tint:#EAF5F0">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة • أ</span></span>
+              <span class="m-code">M07</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_45.jpg" alt="شمعة"></div>
+                <div>
+                  <div class="m-title">بدون ألوان</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «شمعة» مع عمود «أ» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">ممنوع ذكر أي لون أو إضاءة في الأسئلة أو الإجابات!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M08" data-cat="keys" onclick="inspectCard('M08')" role="button" tabindex="0" aria-label="معاينة الكارت M08"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M08" style="--suit-color:#1E6B52;--suit-tint:#EAF5F0">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة • ب</span></span>
+              <span class="m-code">M08</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_45.jpg" alt="شمعة"></div>
+                <div>
+                  <div class="m-title">مراوغة الدخيل</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «شمعة» مع عمود «ب» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">المتهم بأعلى شكوك ليه ١٠ ثواني دفاع أخيرة قبل الحسم!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M09" data-cat="keys" onclick="inspectCard('M09')" role="button" tabindex="0" aria-label="معاينة الكارت M09"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M09" style="--suit-color:#1E6B52;--suit-tint:#EAF5F0">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.4 3.4 2.4 4.8a2.4 2.4 0 0 1-4.8 0C9.6 6.4 10.4 5 12 3z"/><rect x="9" y="11" width="6" height="9" rx="1"/><path d="M7 20h10"/></svg><span>شمعة • ج</span></span>
+              <span class="m-code">M09</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_45.jpg" alt="شمعة"></div>
+                <div>
+                  <div class="m-title">سؤال الساعة</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «شمعة» مع عمود «ج» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">كل سؤال لازم يبدأ بـ «إمتى» أو «في أنهي وقت»!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M10" data-cat="keys" onclick="inspectCard('M10')" role="button" tabindex="0" aria-label="معاينة الكارت M10"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M10" style="--suit-color:#7A162B;--suit-tint:#F9ECF0">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع • أ</span></span>
+              <span class="m-code">M10</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_46.jpg" alt="قناع"></div>
+                <div>
+                  <div class="m-title">شهادة صامتة</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «قناع» مع عمود «أ» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">أول لاعب يوصف ريحة أو صوت المكان بس!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M11" data-cat="keys" onclick="inspectCard('M11')" role="button" tabindex="0" aria-label="معاينة الكارت M11"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M11" style="--suit-color:#7A162B;--suit-tint:#F9ECF0">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع • ب</span></span>
+              <span class="m-code">M11</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_46.jpg" alt="قناع"></div>
+                <div>
+                  <div class="m-title">حساب الفنجان</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «قناع» مع عمود «ب» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">لو كشفتوا الدخيل وخمّن صح، ياخد +٢ بدل +١!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="M12" data-cat="keys" onclick="inspectCard('M12')" role="button" tabindex="0" aria-label="معاينة الكارت M12"><div class="card-trim-clip">
+        <div class="card-bleed card-M" data-code="M12" style="--suit-color:#7A162B;--suit-tint:#F9ECF0">
+          <div class="card-inner">
+            <div class="m-top">
+              <span class="m-coord"><svg viewBox="0 0 24 24" class="suit-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-1.6 6-2 9-2s6 .4 9 2c0 6-3 10-9 10S3 14 3 8z"/><path d="M7.5 11.2c1-.8 2-.8 3 0M13.5 11.2c1-.8 2-.8 3 0"/></svg><span>قناع • ج</span></span>
+              <span class="m-code">M12</span>
+            </div>
+            <div class="m-body">
+              <div class="m-hero">
+                <div class="m-art-box"><img loading="lazy" decoding="async" src="assets/asset_46.jpg" alt="قناع"></div>
+                <div>
+                  <div class="m-title">جولة عماد أفندي</div>
+                  <div class="m-sub">مفتاح الجولة السري: افتح «قناع» مع عمود «ج» في مصفوفتك!</div>
+                </div>
+              </div>
+              <div class="m-rule-box">كل إجابة تتقال كأنك بتحكيها لصاحبك بالليل على الكافيه!</div>
+            </div>
+            <div class="m-foot"><span>تُوضع مكشوفة في منتصف الترابيزة</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="Q01" data-cat="guide" onclick="inspectCard('Q01')" role="button" tabindex="0" aria-label="معاينة الكارت Q01"><div class="card-trim-clip">
+        <div class="card-bleed card-Q" data-code="Q01">
+          <div class="card-inner">
+            <div class="q-hdr">
+              <div class="q-art"><img loading="lazy" decoding="async" src="assets/asset_47.jpg" alt="أسئلة تحقيق ذكية (١)"></div>
+              <div>
+                <div class="q-title">أسئلة تحقيق ذكية (١)</div>
+                <div class="q-sub">أسئلة غير مباشرة تكشف الدخيل من غير ما تحرق المكان</div>
+              </div>
+            </div>
+            <div class="q-list"><div class="q-item"><span class="q-num">١</span><span>لو روّحت المكان ده ومعاك ضيف غريب، إيه أول حاجة هينتبه لها؟</span></div><div class="q-item"><span class="q-num">٢</span><span>مين أكتر شخص بيتعب بسرعة جوه المكان ده؟</span></div><div class="q-item"><span class="q-num">٣</span><span>لو الكهرباء قطعت فجأة هنا، هتعمل إيه في أول ١٠ ثواني؟</span></div><div class="q-item"><span class="q-num">٤</span><span>إيه الصوت اللي لو سمعته وأنت مغمّض هتعرف إنك هنا؟</span></div><div class="q-item"><span class="q-num">٥</span><span>تلبس إيه عشان متبانش غريب وسط الناس هنا؟</span></div><div class="q-item"><span class="q-num">٦</span><span>لو قعدت ساعة كاملة في المكان ده، هتحس بالملل ولا بالتوتر؟</span></div></div>
+            <div class="l-foot"><span>إرشاد سريع للاعبين • Q01</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="Q02" data-cat="guide" onclick="inspectCard('Q02')" role="button" tabindex="0" aria-label="معاينة الكارت Q02"><div class="card-trim-clip">
+        <div class="card-bleed card-Q" data-code="Q02">
+          <div class="card-inner">
+            <div class="q-hdr">
+              <div class="q-art"><img loading="lazy" decoding="async" src="assets/asset_48.jpg" alt="أسئلة تحقيق ذكية (٢)"></div>
+              <div>
+                <div class="q-title">أسئلة تحقيق ذكية (٢)</div>
+                <div class="q-sub">أسئلة زاوية جديدة للجولات التانية والتصفيات</div>
+              </div>
+            </div>
+            <div class="q-list"><div class="q-item"><span class="q-num">١</span><span>إيه الحاجة اللي مينفعش تتنسى وأنت داخل المكان ده؟</span></div><div class="q-item"><span class="q-num">٢</span><span>لو هتاخد صورة واحدة هنا من غير ما تبيّن المكان، هتصور إيه؟</span></div><div class="q-item"><span class="q-num">٣</span><span>أنهي وقت في اليوم بيكون المكان ده في قمة زحمته؟</span></div><div class="q-item"><span class="q-num">٤</span><span>الريحة الغالبة هنا مريحة ولا حادة؟ ولماذا؟</span></div><div class="q-item"><span class="q-num">٥</span><span>لو صاحبك جه هنا لأول مرة، هتقوله خد بالك من إيه؟</span></div><div class="q-item"><span class="q-num">٦</span><span>أغرب حاجة ممكن تحصل فجأة في المكان ده إيه؟</span></div></div>
+            <div class="l-foot"><span>إرشاد سريع للاعبين • Q02</span><span>الدخيل • ألعاب الأفندي</span></div>
+          </div>
+        </div></div></div><div class="g-card" data-code="B00" data-cat="guide" onclick="inspectCard('B00')" role="button" tabindex="0" aria-label="معاينة الكارت B00"><div class="card-trim-clip">
+    <div class="card-bleed card-B" data-code="B00">
+      <div class="card-inner">
+        <div class="b-hdr">
+          <div class="b-title">مكانك السري</div>
+          <span class="b-code">B00</span>
+        </div>
+        <div class="b-mid">
+          <div class="b-art"><img loading="lazy" decoding="async" src="assets/asset_49.jpg" alt="مكانك السري"></div>
+          <div class="b-tip">اخترع مكان من شلتكم أو جامعتكم أو كافيه عماد أفندي، وضيفه لوسط الـ ٦ أماكن!</div>
+        </div>
+        <div class="b-lines">
+          <div class="b-line-lbl">اسم المكان السري:</div>
+          <div class="b-line"></div>
+          <div class="b-line-lbl">٣ تلميحات سريعة:</div>
+          <div class="b-chips-write"><div class="b-chip-slot"></div><div class="b-chip-slot"></div><div class="b-chip-slot"></div></div>
+        </div>
+        <div class="l-foot"><span>اكتب بقلم رصاص أو جاف خفيف</span><span>الدخيل • ألعاب الأفندي</span></div>
+      </div>
+    </div></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="tokens">
+    <div class="sec-head">
+      <h2>٨ أختام شمع دائرية (٣٢ × ٣٢ مم)</h2>
+      <p>توكنز مرقّمة ١–٦ لتعليم أماكن الجولة، مع ختم «حكم المحقق» لكسر التعادل وختم «أول سؤال» لبداية التحقيق.</p>
+    </div>
+    <div class="tokens-row"><div class="tk-bleed" style="background:#1E1626;--tk-ring:#E5A93B;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #1E1626"><span class="tk-scallop"></span><span class="tk-lbl">١</span><span class="tk-sub">مكان</span></div></div><div class="tk-bleed" style="background:#1E1626;--tk-ring:#E5A93B;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #1E1626"><span class="tk-scallop"></span><span class="tk-lbl">٢</span><span class="tk-sub">مكان</span></div></div><div class="tk-bleed" style="background:#1E1626;--tk-ring:#E5A93B;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #1E1626"><span class="tk-scallop"></span><span class="tk-lbl">٣</span><span class="tk-sub">مكان</span></div></div><div class="tk-bleed" style="background:#1E1626;--tk-ring:#E5A93B;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #1E1626"><span class="tk-scallop"></span><span class="tk-lbl">٤</span><span class="tk-sub">مكان</span></div></div><div class="tk-bleed" style="background:#1E1626;--tk-ring:#E5A93B;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #1E1626"><span class="tk-scallop"></span><span class="tk-lbl">٥</span><span class="tk-sub">مكان</span></div></div><div class="tk-bleed" style="background:#1E1626;--tk-ring:#E5A93B;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #1E1626"><span class="tk-scallop"></span><span class="tk-lbl">٦</span><span class="tk-sub">مكان</span></div></div><div class="tk-bleed" style="background:#7A162B;--tk-ring:#D8D3E0;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #7A162B"><span class="tk-scallop"></span><span class="tk-lbl small">حكم المحقق</span><span class="tk-sub">كسر التعادل</span></div></div><div class="tk-bleed" style="background:#1E6B52;--tk-ring:#E5A93B;--tk-ink:#F2EEF7"><div class="tk-trim" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,0.14), transparent 62%), #1E6B52"><span class="tk-scallop"></span><span class="tk-lbl small">أول سؤال</span><span class="tk-sub">بداية التحقيق</span></div></div></div>
+  </section>
+
+  <section class="sec" id="box-dieline">
+    <div class="sec-head">
+      <h2>مفرود العلبة المربّعة ذات القطعتين</h2>
+      <p>علبة جامدة فاخرة بغطاء منفصل (Rigid Telescoping Lid-Box) — الغطاء ١٠٦×١٠٦×٢٦ مم والقاعدة ١٠٢×١٠٢×٢٥ مم (مقاس ١:١ جاهز للـ A4 والطباعة التجارية).</p>
+    </div>
+    <div class="dl-preview-wrap">
+      <div class="dl-card">
+        <h3>الغطاء الخارجي (Outer Lid) — مفرود ١٥٨×١٥٨ مم</h3>
+        <div class="dl-fit">
+    <div class="dl-cross-lid">
+      <!-- Center Lid Top Face (106x106 at x=26, y=26) -->
+      <div class="dl-panel lid-face-dark" style="left:26mm;top:26mm;width:106mm;height:106mm">
+        <div class="lid-hero-inner">
+          <div class="lid-logo-chip"><img src="assets/asset_02.png" alt="عماد أفندي"></div>
+          <div class="lid-hero-frame"><img src="assets/asset_04.jpg" alt="غلاف الدخيل"></div>
+          <div style="line-height:1.1">
+            <div class="lid-title">الدخيل</div>
+            <div class="lid-tag">الكل عارف السر… إلا واحد بيمثّل!</div>
+          </div>
+          <div class="lid-spec-strip"><span>٣–٨ لاعبين</span><span>•</span><span>١٢+ سنة</span><span>•</span><span>١٥–٣٠ دقيقة</span></div>
+        </div>
+      </div>
+
+      <!-- Top Wall (106x26) -->
+      <div class="dl-panel outer-cut lid-wall" style="left:26mm;top:0;width:106mm;height:26mm">
+        <span style="transform:rotate(180deg);display:block">الدخيل • الكل عارف السر… إلا واحد بيمثّل!</span>
+      </div>
+      <!-- Bottom Wall (106x26) -->
+      <div class="dl-panel outer-cut lid-wall" style="left:26mm;top:132mm;width:106mm;height:26mm">
+        <span>الدخيل • ألعاب الأفندي • إصدار ٠٣</span>
+      </div>
+      <!-- Left Wall (26x106) -->
+      <div class="dl-panel outer-cut lid-wall" style="left:0;top:26mm;width:26mm;height:106mm">
+        <span style="transform:rotate(-90deg);white-space:nowrap;display:block">٥٤ كارت مربع • ٨ توكنز • كتيب قواعد</span>
+      </div>
+      <!-- Right Wall (26x106) -->
+      <div class="dl-panel outer-cut lid-wall" style="left:132mm;top:26mm;width:26mm;height:106mm">
+        <span style="transform:rotate(90deg);white-space:nowrap;display:block">عماد أفندي كافيه • ٣–٨ لاعبين • ١٢+</span>
+      </div>
+
+      <!-- Corner Glue Flaps (20x20mm tucked neatly into corners inside 158x158 bounding square!) -->
+      <div class="dl-flap" style="left:4mm;top:4mm;width:22mm;height:22mm;border-radius:3mm 0 0 0">لسان<br>لصق</div>
+      <div class="dl-flap" style="left:132mm;top:4mm;width:22mm;height:22mm;border-radius:0 3mm 0 0">لسان<br>لصق</div>
+      <div class="dl-flap" style="left:4mm;top:132mm;width:22mm;height:22mm;border-radius:0 0 0 3mm">لسان<br>لصق</div>
+      <div class="dl-flap" style="left:132mm;top:132mm;width:22mm;height:22mm;border-radius:0 0 3mm 0">لسان<br>لصق</div>
+    </div></div>
+      </div>
+      <div class="dl-card">
+        <h3>القاعدة الداخلية (Inner Base) — مفرود ١٥٢×١٥٢ مم</h3>
+        <div class="dl-fit">
+    <div class="dl-cross-base">
+      <!-- Center Base Floor (102x102 at x=25, y=25) -->
+      <div class="dl-panel base-floor" style="left:25mm;top:25mm;width:102mm;height:102mm">
+        <div style="width:94mm;height:94mm;border:0.35mm dashed rgba(229,169,59,0.55);border-radius:2.5mm;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between">
+          <div style="font-size:6.2pt;font-weight:800;color:var(--amber);line-height:1.25">القاعدة الداخلية (مبطّنة مخمل قرمزي / أوبسيديان)</div>
+          <div style="width:78mm;height:52mm;border:0.35mm solid rgba(229,169,59,0.5);border-radius:2mm;background:rgba(122,22,43,0.22);display:flex;align-items:center;justify-content:center;gap:3mm;padding:2mm">
+            <div style="width:36mm;height:36mm;border:0.3mm dashed var(--silver);border-radius:2mm;display:flex;align-items:center;justify-content:center;font-size:5.4pt;color:var(--silver);line-height:1.3">مكان ٥٤ كارت<br>٧٤ × ٧٤ مم</div>
+            <div style="width:26mm;height:26mm;border:0.3mm dashed var(--amber);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:5pt;color:var(--amber);line-height:1.25">٨ توكنز<br>٣٢ مم</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:3mm">
+            <img src="assets/asset_05.svg" style="width:13mm;height:13mm;background:#fff;padding:0.7mm;border-radius:1mm;display:block" alt="QR">
+            <div style="text-align:right;font-size:5.4pt;color:var(--silver);line-height:1.38">
+              <b style="color:var(--amber)">منيو عماد أفندي</b><br>
+              مقاس القاعدة: ١٠٢×١٠٢×٢٥ مم<br>
+              مقاس الغطاء الخارجي: ١٠٦×١٠٦×٢٦ مم
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Crimson Base Walls (25mm tall) -->
+      <div class="dl-panel outer-cut base-wall" style="left:25mm;top:0;width:102mm;height:25mm">
+        <span style="transform:rotate(180deg);display:block">القاعدة الداخلية • عماد أفندي كافيه</span>
+      </div>
+      <div class="dl-panel outer-cut base-wall" style="left:25mm;top:127mm;width:102mm;height:25mm">
+        <span>إصدار ٠٣ — الدخيل • سلسلة ألعاب الأفندي</span>
+      </div>
+      <div class="dl-panel outer-cut base-wall" style="left:0;top:25mm;width:25mm;height:102mm">
+        <span style="transform:rotate(-90deg);white-space:nowrap;display:block">بدون مُنسّق • مصفوفة ٣×٤ سرية</span>
+      </div>
+      <div class="dl-panel outer-cut base-wall" style="left:127mm;top:25mm;width:25mm;height:102mm">
+        <span style="transform:rotate(90deg);white-space:nowrap;display:block">تُطبع كرتون مقوّى • لصق الأركان</span>
+      </div>
+
+      <!-- Corner Glue Flaps -->
+      <div class="dl-flap" style="left:4mm;top:4mm;width:21mm;height:21mm;border-radius:3mm 0 0 0">لسان<br>لصق</div>
+      <div class="dl-flap" style="left:127mm;top:4mm;width:21mm;height:21mm;border-radius:0 3mm 0 0">لسان<br>لصق</div>
+      <div class="dl-flap" style="left:4mm;top:127mm;width:21mm;height:21mm;border-radius:0 0 0 3mm">لسان<br>لصق</div>
+      <div class="dl-flap" style="left:127mm;top:127mm;width:21mm;height:21mm;border-radius:0 0 3mm 0">لسان<br>لصق</div>
+    </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="leaflet">
+    <div class="sec-head">
+      <h2>كتيب القواعد المطوي (١٤٨ × ٧٤ مم)</h2>
+      <p>يُطوى رأسياً ليتحوّل إلى كتيب مربّع ٧٤×٧٤ مم يدخل بسلاسة داخل القاعدة المخملية.</p>
+    </div>
+    <div class="lf-showcase">
+      <div class="lf-showcase-item">
+        <div class="lf-label">الوجه الخارجي (يسار: الغلاف الأمامي | يمين: الظهر وجدول النقاط والـ QR)</div>
+        
+    <div class="crop-host" style="width:154mm;height:80mm">
+      
+    <div class="lf-bleed">
+      <div class="lf-trim">
+        <!-- LEFT HALF: Front Cover (RTL booklet spine is on the right edge of Front Cover) -->
+        <div class="lf-page lf-cover">
+          <div style="background:var(--crim);color:#fff;font-size:5.4pt;font-weight:800;padding:0.5mm 2.8mm;border-radius:99px;border:0.25mm solid var(--amber);line-height:1.25">ملف التحقيق والقواعد • ٠٣</div>
+          <div style="background:var(--obs);padding:1.4mm 2.4mm 0.7mm;border-radius:2.2mm;border:0.28mm solid rgba(229,169,59,0.4)">
+            <img src="assets/asset_02.png" style="width:20mm;height:auto;display:block" alt="عماد أفندي">
+          </div>
+          <div>
+            <div style="font-family:'Amiri',serif;font-size:21pt;font-weight:700;color:var(--amber);line-height:1.05">الدخيل</div>
+            <div style="font-size:6.3pt;font-weight:700;color:var(--silver);line-height:1.3;margin-top:0.5mm">الكل عارف السر… إلا واحد بيمثّل!</div>
+          </div>
+          <div style="width:52mm;height:0.3mm;background:linear-gradient(90deg,transparent,var(--amber),transparent)"></div>
+          <div style="display:flex;gap:1.8mm;font-size:5.4pt;font-weight:800;color:var(--parch)">
+            <span style="background:rgba(255,255,255,0.08);padding:0.6mm 2mm;border-radius:99px;border:0.2mm solid var(--amber)">٣–٨ لاعبين</span>
+            <span style="background:rgba(255,255,255,0.08);padding:0.6mm 2mm;border-radius:99px;border:0.2mm solid var(--amber)">١٢+ سنة</span>
+            <span style="background:rgba(255,255,255,0.08);padding:0.6mm 2mm;border-radius:99px;border:0.2mm solid var(--amber)">١٥–٣٠ د</span>
+          </div>
+          <div style="font-size:5pt;color:var(--silver);line-height:1.25">لعبة خداع واستنتاج اجتماعي • بدون مُنسّق!</div>
+        </div>
+        <!-- RIGHT HALF: Back Cover (Scoring + QR + Brand) -->
+        <div class="lf-page lf-back">
+          <div>
+            <div class="lf-h dark">جدول النقاط السريع (فوز عند ٥ نقاط)</div>
+            <table class="lf-score-tbl">
+              <tr><th>نتيجة الجولة</th><th>النقاط</th></tr>
+              <tr><td>اتمسك الدخيل وفشل يخمن المكان</td><td>كل شاهد <b>+١</b> (المحقق <b>+٢</b>)</td></tr>
+              <tr><td>اتمسك الدخيل وخمّن المكان صح!</td><td>الدخيل <b>+١</b> (مع M11: <b>+٢</b>)</td></tr>
+              <tr><td>اتّهمتوا لاعب بريء!</td><td>الدخيل <b>+٢</b></td></tr>
+            </table>
+          </div>
+          <div style="display:flex;align-items:center;gap:2.5mm;background:rgba(19,13,22,0.85);border:0.28mm solid rgba(229,169,59,0.45);border-radius:2mm;padding:2mm">
+            <div style="background:#fff;padding:0.9mm;border-radius:1.4mm;flex-shrink:0">
+              <img src="assets/asset_05.svg" style="width:14mm;height:14mm;display:block" alt="QR">
+            </div>
+            <div style="font-size:5.3pt;line-height:1.42;color:var(--parch)">
+              <b style="color:var(--amber)">امسح الكود لمنيو عماد أفندي</b><br>
+              وجرّب «غرفة التحقيق التفاعلية» من الموبايل فوراً!
+            </div>
+          </div>
+          <div style="text-align:center;font-size:5pt;color:var(--silver);line-height:1.3;border-top:0.2mm solid rgba(229,169,59,0.3);padding-top:1mm">
+            سلسلة «ألعاب الأفندي» — كافيه عماد أفندي • كفر الشيخ<br>
+            المحتويات: ٥٤ كارت مربع + ٨ توكنز شمع + كتيب قواعد
+          </div>
+        </div>
+        <span class="lf-fold-line"></span>
+      </div>
+    </div>
+      <span class="cm h" style="top:3mm;left:0"></span>
+      <span class="cm v" style="top:0;left:3mm"></span>
+      <span class="cm h" style="top:3mm;right:0"></span>
+      <span class="cm v" style="top:0;right:3mm"></span>
+      <span class="cm h" style="bottom:3mm;left:0"></span>
+      <span class="cm v" style="bottom:0;left:3mm"></span>
+      <span class="cm h" style="bottom:3mm;right:0"></span>
+      <span class="cm v" style="bottom:0;right:3mm"></span>
+    </div>
+      </div>
+      <div class="lf-showcase-item">
+        <div class="lf-label">الوجه الداخلي (يمين: التجهيز والمصفوفة | يسار: التحقيق والتصويت)</div>
+        
+    <div class="crop-host" style="width:154mm;height:80mm">
+      
+    <div class="lf-bleed">
+      <div class="lf-trim">
+        <!-- LEFT HALF: Page 3 (Interrogation, Accusation, Bluff Guess) -->
+        <div class="lf-page lf-light">
+          <div>
+            <div class="lf-h">٣. التحقيق والتصويت والتمويه الأخير</div>
+            <div class="lf-step"><b>التحقيق (٣ دقايق):</b> صاحب توكن «أول سؤال» يبدأ ويسأل أي لاعب سؤال ذكي (ممكن تستعينوا بكارتي <b>Q01/Q02</b>). اللي اتسأل يجاوب وبعدين يسأل حد تاني.</div>
+            <div class="lf-step"><b>ممنوع الحرق المباشر:</b> لا تقول اسم المكان ولا رقم المصفوفة، ولا تسأل «فيه فنجان؟» بشكل فاضح!</div>
+            <div class="lf-step"><b>التصويت المفاجئ:</b> لما يخلص الوقت أو تتفقوا توقفوا، الكل يشاور في نفس اللحظة على المشتبه فيه. لو حصل تعادل، توكن <b>«حكم المحقق»</b> يكسر التعادل!</div>
+            <div class="lf-step"><b>فرصة الدخيل الأخيرة:</b> لو كشفتوه صح، الدخيل ليه محاولة أخيرة يخمّن أنهي مكان من الـ ٦ هو السر. لو صح يخطف نقطة!</div>
+          </div>
+          <div style="background:var(--obs);color:var(--parch);border-radius:1.8mm;padding:1.4mm 2mm;font-size:5.2pt;line-height:1.38;border-right:0.7mm solid var(--amber)">
+            <b style="color:var(--amber)">نصيحة للقعدة:</b> اللي معاه دور «الدخيل» لو اتوتر بيبان! العبها هادي واسأل أسئلة عامة توقّع الشك على غيرك.
+          </div>
+        </div>
+        <!-- RIGHT HALF: Page 2 (Setup & Zero-Moderator Matrix) -->
+        <div class="lf-page lf-light">
+          <div>
+            <div class="lf-h">١. فكرة اللعبة وبدون مُنسّق!</div>
+            <p class="lf-p">الكل بيعرف المكان السري من غير ما حد يمسك إدارة الجولة — بفضل <b>مصفوفة الشفرة السرية (٣×٤)</b> المطبوعة على كروت الأدوار!</p>
+            <div class="lf-h">٢. تجهيز الجولة</div>
+            <ul class="lf-ul">
+              <li>اسحب <b>٦ كروت أماكن</b> عشوائية وافردهم على الترابيزة، وحط جنب كل كارت توكن مرقّم من <b>١ إلى ٦</b>.</li>
+              <li>اسحب كارت واحد من <b>مفاتيح الجولة (M01–M12)</b> وحطه مكشوف في النص — فيه الرمز (فنجان/مفتاح/شمعة/قناع) + العمود (أ/ب/ج) + قاعدة الجولة!</li>
+              <li>كوّن رزمة أدوار بعدد اللاعبين: دائماً <b>الدخيل (R01)</b> + <b>المحقق (R02)</b> + باقي الأدوار. وزّع كارت سري لكل لاعب.</li>
+              <li><b>مثال سريع:</b> لو طلع <b>«فنجان • ب»</b> ← بص في صف الفنجان وعمود (ب) = <b>٤</b>! إذن المكان السري هو الكارت رقم <b>٤</b>! أما <b>الدخيل</b> فمعهوش مصفوفة!</li>
+            </ul>
+          </div>
+          <div style="text-align:center;font-size:5pt;font-weight:800;color:var(--indigo);border-top:0.2mm dashed rgba(42,59,99,0.35);padding-top:0.8mm">
+            مكونات العلبة: ٥٤ كارت (١ غلاف + ٨ أدوار + ٣٠ مكان + ١٢ مفتاح + ٢ أسئلة + ١ فاضي) • ٨ توكنز
+          </div>
+        </div>
+        <span class="lf-fold-line"></span>
+      </div>
+    </div>
+      <span class="cm h" style="top:3mm;left:0"></span>
+      <span class="cm v" style="top:0;left:3mm"></span>
+      <span class="cm h" style="top:3mm;right:0"></span>
+      <span class="cm v" style="top:0;right:3mm"></span>
+      <span class="cm h" style="bottom:3mm;left:0"></span>
+      <span class="cm v" style="bottom:0;left:3mm"></span>
+      <span class="cm h" style="bottom:3mm;right:0"></span>
+      <span class="cm v" style="bottom:0;right:3mm"></span>
+    </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="margin-bottom:8px">
+    <img src="assets/asset_02.png" style="height:40px;width:auto;background:#130D16;padding:4px 8px 2px;border-radius:8px;border:1px solid rgba(229,169,59,0.35)" alt="عماد أفندي">
+  </div>
+  <div><strong>لعبة «الدخيل» — الإصدار ٠٣ من سلسلة ألعاب الأفندي</strong></div>
+  <div style="margin-top:4px;opacity:0.8">كافيه عماد أفندي • كفر الشيخ • تصميم وهوية: Midnight Velvet Noir</div>
+</footer>
+
+<!-- Card Inspect & Flip Modal -->
+<div class="modal-bg" id="inspectModal" onclick="if(event.target===this) closeInspect()">
+  <div class="inspect-box">
+    <button class="modal-close" onclick="closeInspect()" aria-label="إغلاق">×</button>
+    <div id="inspectTitle" style="font-weight:900;color:var(--amber);font-size:17px;margin-bottom:6px">معاينة الكارت</div>
+    <div class="flip-stage">
+      <div class="flip-inner" id="flipInner" onclick="this.classList.toggle('flipped')">
+        <div class="flip-face" id="inspectFront"></div>
+        <div class="flip-face flip-back"><div class="card-trim-clip"><div class="card-bleed card-back" data-code="BACK"><div class="back-frame"><div class="back-frame-in"><span class="back-corner tl"></span><span class="back-corner tr"></span><span class="back-corner bl"></span><span class="back-corner br"></span><div class="back-logo-box"><img src="assets/asset_02.png" alt="عماد أفندي"></div><div class="back-title">الدخيل</div><div class="back-sub">سلسلة ألعاب الأفندي • ملف التحقيق السري</div></div></div></div></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn-cta" onclick="document.getElementById('flipInner').classList.toggle('flipped')">اقلب الكارت</button>
+      <button class="btn-ghost" onclick="closeInspect()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Live Investigation Room Modal (غرفة التحقيق التفاعلية) -->
+<div class="modal-bg" id="invModal" onclick="if(event.target===this) closeInvestigation()">
+  <div class="inv-box">
+    <button class="modal-close" onclick="closeInvestigation()" aria-label="إغلاق">×</button>
+    <h3>غرفة التحقيق التفاعلية</h3>
+    <div class="inv-sub">إدارة جولة كاملة بالموبايل: اختيار ٦ أماكن + مفتاح جولة + توزيع سري للأدوار + تايمر ٣ دقايق + تصويت ومحاولة تخمين أخيرة!</div>
+    <div id="invContent"></div>
+  </div>
+</div>
+
+<script>
+const INV_LOCATIONS = [{"code": "L01", "title": "ترابيزة الركن في عماد أفندي", "clues": ["إسبريسو", "ضحك خافت", "كروت سرية"], "art": "assets/asset_13.jpg"}, {"code": "L02", "title": "محطة مصر بالليل", "clues": ["صفارة قطر", "شنط سفر", "ساعة قديمة"], "art": "assets/asset_14.jpg"}, {"code": "L03", "title": "مركب نيلي في الضباب", "clues": ["موج هادي", "فانوس أصفر", "مجداف"], "art": "assets/asset_15.jpg"}, {"code": "L04", "title": "شاطئ بلطيم وقت الفجر", "clues": ["رمل بارد", "شاي ع الفحم", "نورس"], "art": "assets/asset_16.jpg"}, {"code": "L05", "title": "خان الخليلي ساعة المغرب", "clues": ["نحاس لامع", "ريحة بخور", "فوانيس"], "art": "assets/asset_17.jpg"}, {"code": "L06", "title": "دار سينما كلاسيكية", "clues": ["مخمل أحمر", "فشار", "شاشة كبيرة"], "art": "assets/asset_18.jpg"}, {"code": "L07", "title": "مكتبة الإسكندرية القديمة", "clues": ["لفائف ورق", "همس", "قناديل زيت"], "art": "assets/asset_19.jpg"}, {"code": "L08", "title": "سطح عمارة في وسط البلد", "clues": ["حبال غسيل", "سما ليل", "كراسي قش"], "art": "assets/asset_20.jpg"}, {"code": "L09", "title": "قطار النوم المتجه لأسوان", "clues": ["كابينة ضيقة", "شباك بيجري", "شاي"], "art": "assets/asset_21.jpg"}, {"code": "L10", "title": "متحف الآثار ليلاً", "clues": ["تماثيل", "كشاف", "صدى خطوات"], "art": "assets/asset_22.jpg"}, {"code": "L11", "title": "كواليس مسرح كوميدي", "clues": ["ستارة تقيلة", "أزياء", "ميكروفون"], "art": "assets/asset_23.jpg"}, {"code": "L12", "title": "مطبخ مطعم فاخر", "clues": ["لهب عالي", "طاسات", "توابل"], "art": "assets/asset_24.jpg"}, {"code": "L13", "title": "صالون حلاقة شعبي", "clues": ["مراية واسعة", "فوطة سخنة", "مقص"], "art": "assets/asset_25.jpg"}, {"code": "L14", "title": "مرسم فنان تشكيلي", "clues": ["ألوان زيت", "حامل لوح", "إضاءة نافذة"], "art": "assets/asset_26.jpg"}, {"code": "L15", "title": "عيادة دكتور أسنان", "clues": ["ضوء قوي", "كرسي جلد", "صوت جهاز"], "art": "assets/asset_27.jpg"}, {"code": "L16", "title": "استوديو إذاعة راديو", "clues": ["عازل صوت", "لمبة حمرا", "مايك"], "art": "assets/asset_28.jpg"}, {"code": "L17", "title": "معرض سيارات فخمة", "clues": ["إضاءة بيضا", "جلد طبيعي", "مفتاح ذكي"], "art": "assets/asset_29.jpg"}, {"code": "L18", "title": "سوق السمك الصبح بدري", "clues": ["تلج مجروش", "نداهة", "صناديق"], "art": "assets/asset_30.jpg"}, {"code": "L19", "title": "مطار القاهرة — صالة السفر", "clues": ["شاشات مواعيد", "بوابات", "عربيات شنط"], "art": "assets/asset_31.jpg"}, {"code": "L20", "title": "قلعة قايتباي على البحر", "clues": ["حجر عتيق", "رشاش موجة", "مدفع"], "art": "assets/asset_32.jpg"}, {"code": "L21", "title": "مخيم صحراوي في سيوة", "clues": ["نجوم واضحة", "نار مخيم", "خيمة"], "art": "assets/asset_33.jpg"}, {"code": "L22", "title": "معمل كيمياء في الجامعة", "clues": ["دوارق زجاج", "بالطو أبيض", "بخار"], "art": "assets/asset_34.jpg"}, {"code": "L23", "title": "سيرك متنقل بالليل", "clues": ["خيمة مقلمة", "أضواء", "طبول"], "art": "assets/asset_35.jpg"}, {"code": "L24", "title": "أوتيل ٥ نجوم — الريسبشن", "clues": ["جرس فضي", "رخام لامع", "شنط فاخرة"], "art": "assets/asset_36.jpg"}, {"code": "L25", "title": "جيم رياضي الساعة ٩ بالليل", "clues": ["دمبلز", "مرايات", "موسيقى عالية"], "art": "assets/asset_37.jpg"}, {"code": "L26", "title": "استاد كورة وقت ضربة جزاء", "clues": ["صفارة حكم", "جماهير", "كشافات"], "art": "assets/asset_38.jpg"}, {"code": "L27", "title": "محل تحف وأنتيكات", "clues": ["ساعات حائط", "تراب ناعم", "مفاتيح قديمة"], "art": "assets/asset_39.jpg"}, {"code": "L28", "title": "مخبز عيش بلدي الفجر", "clues": ["فرن سخن", "دقيق", "ريحة خميرة"], "art": "assets/asset_40.jpg"}, {"code": "L29", "title": "أسانسير عطلان بين دورين", "clues": ["ضوء متقطع", "مراية ضيقة", "جرس إنذار"], "art": "assets/asset_41.jpg"}, {"code": "L30", "title": "سفينة رحلات في البحر الأحمر", "clues": ["سطح خشب", "سترات نجاة", "أفق أزرق"], "art": "assets/asset_42.jpg"}];
+const INV_ROLES = [{"code": "R01", "name": "الدخيل", "badge": "ممنوع كشف الهوية", "is_intruder": true, "is_detective": false, "power": "أنت الوحيد اللي مش عارف المكان السري!", "tips": ["اسمع أول سؤالين بهدوء وخُد خيوط من ردود غيرك.", "جاوب بثقة وإجابة عامة تنفع لأكتر من مكان في القائمة.", "لو اتكشفت، ليك محاولة أخيرة لتخمين المكان والفوز!"], "art": "assets/asset_03.jpg"}, {"code": "R02", "name": "المحقق", "badge": "درع كسر التعادل", "is_intruder": false, "is_detective": true, "power": "عند التعادل في التصويت، صوتك + توكن «حكم المحقق» يحسم الاتهام.", "tips": [], "art": "assets/asset_06.jpg"}, {"code": "R03", "name": "الباريستا الليلي", "badge": "شاهد موثوق", "is_intruder": false, "is_detective": false, "power": "عينك على التفاصيل الهادية — اسأل عن الريحة أو المزاج أو الضيوف.", "tips": [], "art": "assets/asset_07.jpg"}, {"code": "R04", "name": "الصحفية", "badge": "شاهد موثوق", "is_intruder": false, "is_detective": false, "power": "اسأل أسئلة مفتوحة بتكشف التناقض من غير ما تحرق المكان.", "tips": [], "art": "assets/asset_08.jpg"}, {"code": "R05", "name": "قبطان النيل", "badge": "شاهد موثوق", "is_intruder": false, "is_detective": false, "power": "دبّر أسئلتك حولين الصوت والملمس والهوا في المكان السري.", "tips": [], "art": "assets/asset_09.jpg"}, {"code": "R06", "name": "الساعاتي", "badge": "شاهد موثوق", "is_intruder": false, "is_detective": false, "power": "راقب توقيت الردود — اللي بيسكت زيادة غالباً بيدبّر إجابة!", "tips": [], "art": "assets/asset_10.jpg"}, {"code": "R07", "name": "المخرج السينمائي", "badge": "شاهد موثوق", "is_intruder": false, "is_detective": false, "power": "تخيّل المشهد بعين الكاميرا واسأل عن زاوية أو حركة غير متوقعة.", "tips": [], "art": "assets/asset_11.jpg"}, {"code": "R08", "name": "الرحّالة", "badge": "شاهد موثوق", "is_intruder": false, "is_detective": false, "power": "قارن المكان بأماكن تانية بحذر عشان تمتحن الدخيل.", "tips": [], "art": "assets/asset_12.jpg"}];
+const INV_KEYS = [{"code": "M01", "suit": "cup", "suitName": "فنجان", "col": "أ", "colIdx": 0, "color": "#9A6915", "title": "صمت البداية", "rule": "أول سؤال بالإشارة من غير كلام!", "art": "assets/asset_43.jpg", "secretNum": 1}, {"code": "M02", "suit": "cup", "suitName": "فنجان", "col": "ب", "colIdx": 1, "color": "#9A6915", "title": "السؤال المقلوب", "rule": "اللي يتسأل له الحق يرد بسؤال مضاد قبل ما يجاوب!", "art": "assets/asset_43.jpg", "secretNum": 4}, {"code": "M03", "suit": "cup", "suitName": "فنجان", "col": "ج", "colIdx": 2, "color": "#9A6915", "title": "كلمة واحدة", "rule": "كل الإجابات في الجولة دي كلمة واحدة بس!", "art": "assets/asset_43.jpg", "secretNum": 2}, {"code": "M04", "suit": "key", "suitName": "مفتاح", "col": "أ", "colIdx": 0, "color": "#2A3B63", "title": "البرهان المزدوج", "rule": "كل إجابة تقول ميزة وخطر في المكان!", "art": "assets/asset_44.jpg", "secretNum": 5}, {"code": "M05", "suit": "key", "suitName": "مفتاح", "col": "ب", "colIdx": 1, "color": "#2A3B63", "title": "التحقيق السريع", "rule": "وقت التحقيق دقيقتين بس بدل ٣ دقايق!", "art": "assets/asset_44.jpg", "secretNum": 2}, {"code": "M06", "suit": "key", "suitName": "مفتاح", "col": "ج", "colIdx": 2, "color": "#2A3B63", "title": "همسة الشك", "rule": "قبل التصويت الكل يغمض ٣ ثواني وبعدين يشاور فجأة!", "art": "assets/asset_44.jpg", "secretNum": 6}, {"code": "M07", "suit": "candle", "suitName": "شمعة", "col": "أ", "colIdx": 0, "color": "#1E6B52", "title": "بدون ألوان", "rule": "ممنوع ذكر أي لون أو إضاءة في الأسئلة أو الإجابات!", "art": "assets/asset_45.jpg", "secretNum": 3}, {"code": "M08", "suit": "candle", "suitName": "شمعة", "col": "ب", "colIdx": 1, "color": "#1E6B52", "title": "مراوغة الدخيل", "rule": "المتهم بأعلى شكوك ليه ١٠ ثواني دفاع أخيرة قبل الحسم!", "art": "assets/asset_45.jpg", "secretNum": 6}, {"code": "M09", "suit": "candle", "suitName": "شمعة", "col": "ج", "colIdx": 2, "color": "#1E6B52", "title": "سؤال الساعة", "rule": "كل سؤال لازم يبدأ بـ «إمتى» أو «في أنهي وقت»!", "art": "assets/asset_45.jpg", "secretNum": 1}, {"code": "M10", "suit": "mask", "suitName": "قناع", "col": "أ", "colIdx": 0, "color": "#7A162B", "title": "شهادة صامتة", "rule": "أول لاعب يوصف ريحة أو صوت المكان بس!", "art": "assets/asset_46.jpg", "secretNum": 4}, {"code": "M11", "suit": "mask", "suitName": "قناع", "col": "ب", "colIdx": 1, "color": "#7A162B", "title": "حساب الفنجان", "rule": "لو كشفتوا الدخيل وخمّن صح، ياخد +٢ بدل +١!", "art": "assets/asset_46.jpg", "secretNum": 3}, {"code": "M12", "suit": "mask", "suitName": "قناع", "col": "ج", "colIdx": 2, "color": "#7A162B", "title": "جولة عماد أفندي", "rule": "كل إجابة تتقال كأنك بتحكيها لصاحبك بالليل على الكافيه!", "art": "assets/asset_46.jpg", "secretNum": 5}];
+const AR_NUMS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const toAr = n => String(n).replace(/[0-9]/g, d => AR_NUMS[+d]);
+
+// ---- 3D Box Orbit & Lid Toggle ----
+let lidOpen = false;
+let rotX = 22, rotY = -24;
+let dragging = false, lastX = 0, lastY = 0;
+const pivot = document.getElementById('boxPivot');
+const lidBtn = document.getElementById('lidToggleBtn');
+
+function applyBoxTransform() {
+  if (lidOpen) {
+    pivot.style.transform = `scale(var(--bx-scale)) rotateX(${Math.max(12, rotX + 10)}deg) rotateY(${rotY}deg) translateY(18px)`;
+  } else {
+    pivot.style.transform = `scale(var(--bx-scale)) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  }
+}
+function toggleLid() {
+  lidOpen = !lidOpen;
+  pivot.classList.toggle('lid-open', lidOpen);
+  lidBtn.textContent = lidOpen ? 'اقفل الغطاء' : 'افتح الغطاء';
+  applyBoxTransform();
+}
+function resetBoxView() {
+  rotX = 22; rotY = -24;
+  lidOpen = false;
+  pivot.classList.remove('lid-open');
+  lidBtn.textContent = 'افتح الغطاء';
+  applyBoxTransform();
+}
+pivot.addEventListener('pointerdown', e => {
+  dragging = true; lastX = e.clientX; lastY = e.clientY;
+  pivot.setPointerCapture(e.pointerId);
+});
+pivot.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  rotY = Math.max(-65, Math.min(65, rotY + dx * 0.45));
+  rotX = Math.max(4, Math.min(55, rotX - dy * 0.35));
+  applyBoxTransform();
+});
+['pointerup','pointercancel'].forEach(ev => pivot.addEventListener(ev, () => { dragging = false; }));
+
+// ---- Filterable Gallery ----
+function filterCards(cat, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.g-card').forEach(el => {
+    el.classList.toggle('hidden', cat !== 'all' && el.dataset.cat !== cat);
+  });
+}
+
+// ---- Card Inspect & Flip ----
+function inspectCard(code) {
+  const cardEl = document.querySelector(`.g-card[data-code="${code}"]`);
+  if (!cardEl) return;
+  document.getElementById('inspectTitle').textContent = `معاينة الكارت — ${code}`;
+  document.getElementById('inspectFront').innerHTML = cardEl.innerHTML;
+  document.getElementById('flipInner').classList.remove('flipped');
+  document.getElementById('inspectModal').classList.add('open');
+}
+function closeInspect() {
+  document.getElementById('inspectModal').classList.remove('open');
+}
+
+// ---- Live Investigation Room (غرفة التحقيق التفاعلية) ----
+let inv = {
+  playerCount: 5,
+  phase: 'setup', // setup | deal | reveal | play | result
+  locs6: [],
+  roundKey: null,
+  assignments: [],
+  revealIdx: 0,
+  roleShown: false,
+  timeLeft: 180,
+  timerId: null,
+  timerRunning: false,
+  accusedIdx: null,
+  bluffResult: null,
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function stopTimer() {
+  if (inv.timerId) { clearInterval(inv.timerId); inv.timerId = null; }
+  inv.timerRunning = false;
+}
+function startTimer() {
+  if (inv.timerRunning) return;
+  inv.timerRunning = true;
+  inv.timerId = setInterval(() => {
+    if (inv.timeLeft > 0) {
+      inv.timeLeft--;
+      const el = document.getElementById('invTimerDigits');
+      if (el) {
+        el.textContent = formatTime(inv.timeLeft);
+        el.classList.toggle('warn', inv.timeLeft <= 30);
+      }
+    } else {
+      stopTimer();
+    }
+  }, 1000);
+  renderInvBtnState();
+}
+function pauseTimer() { stopTimer(); renderInvBtnState(); }
+function resetTimer(sec) {
+  stopTimer();
+  inv.timeLeft = sec || (inv.roundKey && inv.roundKey.code === 'M05' ? 120 : 180);
+  const el = document.getElementById('invTimerDigits');
+  if (el) {
+    el.textContent = formatTime(inv.timeLeft);
+    el.classList.toggle('warn', inv.timeLeft <= 30);
+  }
+  renderInvBtnState();
+}
+function renderInvBtnState() {
+  const sb = document.getElementById('timerStartBtn');
+  if (sb) sb.textContent = inv.timerRunning ? 'شغّال…' : 'ابدأ';
+}
+function formatTime(s) {
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function openInvestigation() {
+  document.getElementById('invModal').classList.add('open');
+  renderInvestigation();
+}
+function closeInvestigation() {
+  stopTimer();
+  document.getElementById('invModal').classList.remove('open');
+}
+
+function setPlayers(n) {
+  inv.playerCount = n;
+  renderInvestigation();
+}
+
+function dealRound() {
+  stopTimer();
+  inv.locs6 = shuffle(INV_LOCATIONS).slice(0, 6);
+  inv.roundKey = INV_KEYS[Math.floor(Math.random() * INV_KEYS.length)];
+  const witnessPool = shuffle(INV_ROLES.slice(2));
+  const rolesDeck = [INV_ROLES[0], INV_ROLES[1], ...witnessPool.slice(0, inv.playerCount - 2)];
+  inv.assignments = shuffle(rolesDeck);
+  inv.revealIdx = 0;
+  inv.roleShown = false;
+  inv.timeLeft = inv.roundKey.code === 'M05' ? 120 : 180;
+  inv.accusedIdx = null;
+  inv.bluffResult = null;
+  inv.phase = 'deal';
+  renderInvestigation();
+}
+
+function showCurrentRole() { inv.roleShown = true; renderInvestigation(); }
+function hideAndNextPlayer() {
+  inv.roleShown = false;
+  if (inv.revealIdx + 1 < inv.playerCount) {
+    inv.revealIdx++;
+  } else {
+    inv.phase = 'play';
+  }
+  renderInvestigation();
+}
+function skipToPlay() { inv.roleShown = false; inv.phase = 'play'; renderInvestigation(); }
+
+function accusePlayer(idx) {
+  stopTimer();
+  inv.accusedIdx = idx;
+  inv.bluffResult = null;
+  inv.phase = 'result';
+  renderInvestigation();
+}
+function intruderGuess(locIdx) {
+  const secretIdx = inv.roundKey.secretNum - 1;
+  inv.bluffResult = { picked: locIdx, correct: locIdx === secretIdx };
+  renderInvestigation();
+}
+
+function renderLocsGrid(highlightSecret) {
+  const secretIdx = inv.roundKey ? inv.roundKey.secretNum - 1 : -1;
+  return '<div class="inv-grid-6">' + inv.locs6.map((l, i) => `
+    <div class="inv-loc ${highlightSecret && i === secretIdx ? 'secret-hi' : ''}">
+      <span class="inv-loc-num">${toAr(i + 1)}</span>
+      <img src="${l.art}" alt="${l.title}">
+      <div class="inv-loc-title">${l.title}</div>
+    </div>`).join('') + '</div>';
+}
+
+function renderKeyBanner() {
+  const k = inv.roundKey;
+  return `
+    <div class="key-banner">
+      <img src="${k.art}" alt="${k.suitName}">
+      <div style="text-align:right">
+        <div style="font-size:13px;font-weight:900;color:var(--amber)">${k.code} — مفتاح الجولة: ${k.suitName} • ${k.col} — ${k.title}</div>
+        <div style="font-size:12.5px;color:var(--parch);line-height:1.45">${k.rule}</div>
+      </div>
+    </div>`;
+}
+
+function renderInvestigation() {
+  const root = document.getElementById('invContent');
+  if (inv.phase === 'setup') {
+    const btns = [3,4,5,6,7,8].map(n =>
+      `<button class="p-count-btn ${inv.playerCount===n?'active':''}" onclick="setPlayers(${n})">${toAr(n)}</button>`
+    ).join('');
+    root.innerHTML = `
+      <div class="inv-step-row">
+        <span style="font-weight:800;font-size:14px">عدد اللاعبين:</span>${btns}
+      </div>
+      <div style="font-size:13px;color:var(--silver);margin-bottom:16px;line-height:1.6">
+        التشكيلة: <b style="color:#FF8BA0">١ الدخيل</b> + <b style="color:var(--amber)">١ المحقق</b> + <b>${toAr(inv.playerCount - 2)} شهود</b>
+      </div>
+      <button class="btn-cta" id="dealBtn" onclick="dealRound()" style="font-size:15px;padding:10px 26px">وزّع الجولة الجديدة</button>
+    `;
+    return;
+  }
+
+  if (inv.phase === 'deal') {
+    const r = inv.assignments[inv.revealIdx];
+    const secretIdx = inv.roundKey.secretNum - 1;
+    const secretLoc = inv.locs6[secretIdx];
+    if (!inv.roleShown) {
+      root.innerHTML = `
+        <div style="font-size:13px;color:var(--amber);font-weight:800;margin-bottom:8px">مرّر الموبايل — لاعب رقم ${toAr(inv.revealIdx + 1)} من ${toAr(inv.playerCount)}</div>
+        ${renderKeyBanner()}
+        <div class="inv-reveal-card">
+          <div style="font-size:19px;font-weight:900;margin-bottom:8px">لاعب رقم ${toAr(inv.revealIdx + 1)}</div>
+          <div style="font-size:13.5px;color:var(--silver);margin-bottom:14px">تأكد إن مفيش حد بيبص في الشاشة، وبعدين اكشف دورك السري!</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="btn-cta" id="revealRoleBtn" onclick="showCurrentRole()">اكشف دوري السري</button>
+            <button class="btn-ghost" onclick="skipToPlay()">تخطّي للتحقيق</button>
+          </div>
+        </div>
+        ${renderLocsGrid(false)}
+      `;
+    } else {
+      root.innerHTML = `
+        <div style="font-size:13px;color:var(--amber);font-weight:800;margin-bottom:8px">الدور السري للاعب رقم ${toAr(inv.revealIdx + 1)}</div>
+        <div class="inv-reveal-card ${r.is_intruder ? 'intruder' : ''}">
+          <img src="${r.art}" style="width:92px;height:92px;object-fit:contain;border-radius:12px;border:2px solid ${r.is_intruder?'#B32642':'#E5A93B'};background:#0C0810;margin-bottom:8px">
+          <div style="font-family:'Amiri',serif;font-size:28px;font-weight:700;color:${r.is_intruder?'#FFD3DB':'var(--amber)'}">${r.name}</div>
+          ${r.is_intruder
+            ? `<div style="font-size:13.5px;color:#FFE8ED;margin:8px 0;line-height:1.6"><b>أنت الدخيل!</b> ممنوع تعرف المكان السري — اسمع الأسئلة وجاوب بذكاء!</div>`
+            : `<div style="background:rgba(229,169,59,0.16);border:1px solid var(--amber);border-radius:10px;padding:10px;margin:10px auto;max-width:420px;font-size:14px">
+                 مفتاح <b>${inv.roundKey.suitName} • ${inv.roundKey.col}</b> = رقم <b>${toAr(inv.roundKey.secretNum)}</b><br>
+                 المكان السري: <b style="color:var(--amber);font-size:16px">${secretLoc.title}</b>
+               </div>`
+          }
+          <button class="btn-cta" id="nextPlayerBtn" onclick="hideAndNextPlayer()" style="margin-top:6px">
+            ${inv.revealIdx + 1 < inv.playerCount ? 'أخفِ وسلّم للاعب التالي' : 'أخفِ وابدأ التحقيق!'}
+          </button>
+        </div>
+        ${r.is_intruder ? '' : renderLocsGrid(true)}
+      `;
+    }
+    return;
+  }
+
+  if (inv.phase === 'play') {
+    const accuseBtns = Array.from({length: inv.playerCount}, (_, i) =>
+      `<button class="acc-btn" onclick="accusePlayer(${i})">اتهام لاعب ${toAr(i + 1)}</button>`
+    ).join('');
+    root.innerHTML = `
+      ${renderKeyBanner()}
+      <div class="inv-timer-box">
+        <div class="timer-digits ${inv.timeLeft<=30?'warn':''}" id="invTimerDigits">${formatTime(inv.timeLeft)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-cta" id="timerStartBtn" onclick="startTimer()">${inv.timerRunning?'شغّال…':'ابدأ'}</button>
+          <button class="btn-ghost" onclick="pauseTimer()">إيقاف</button>
+          <button class="btn-ghost" onclick="resetTimer()">إعادة</button>
+        </div>
+      </div>
+      ${renderLocsGrid(false)}
+      <div style="font-size:13px;font-weight:800;color:var(--amber);margin-top:10px">مين المتهم؟ (صوّتوا في لحظة واحدة!)</div>
+      <div class="accuse-grid">${accuseBtns}</div>
+      <div style="margin-top:14px;display:flex;gap:10px;justify-content:center">
+        <button class="btn-ghost" onclick="dealRound()">جولة جديدة</button>
+        <button class="btn-ghost" onclick="inv.phase='setup';renderInvestigation()">تغيير العدد</button>
+      </div>
+    `;
+    return;
+  }
+
+  // result phase
+  const accRole = inv.assignments[inv.accusedIdx];
+  const intruderIdx = inv.assignments.findIndex(x => x.is_intruder);
+  const secretIdx = inv.roundKey.secretNum - 1;
+  const caught = accRole.is_intruder;
+
+  let bluffHtml = '';
+  if (caught && !inv.bluffResult) {
+    const guessBtns = inv.locs6.map((l, i) =>
+      `<button class="acc-btn" onclick="intruderGuess(${i})">${toAr(i+1)} — ${l.title}</button>`
+    ).join('');
+    bluffHtml = `
+      <div style="margin-top:12px">
+        <div style="font-size:13.5px;font-weight:800;color:var(--amber)">فرصة الدخيل الأخيرة: خمّن المكان السري!</div>
+        <div class="accuse-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${guessBtns}</div>
+      </div>`;
+  } else if (caught && inv.bluffResult) {
+    const pts = inv.roundKey.code === 'M11' ? '+٢' : '+١';
+    bluffHtml = `<div style="margin-top:10px;font-size:14px;font-weight:800;color:${inv.bluffResult.correct?'#FFD3DB':'#9AF2CB'}">
+      ${inv.bluffResult.correct
+        ? `الدخيل خمّن صح («${inv.locs6[inv.bluffResult.picked].title}»)! يخطف ${pts} نقطة!`
+        : `تخمين غلط («${inv.locs6[inv.bluffResult.picked].title}»)! فوز كامل للفريق (+١ لكل شاهد / +٢ للمحقق)!`}
+    </div>`;
+  }
+
+  root.innerHTML = `
+    <div class="result-banner" style="background:${caught?'rgba(30,107,82,0.34)':'rgba(179,38,66,0.32)'}">
+      <div style="font-family:'Amiri',serif;font-size:28px;color:var(--amber)">
+        ${caught ? 'برافو! كشفتوا الدخيل!' : 'مقلب! اتّهمتوا لاعب بريء!'}
+      </div>
+      <div style="font-size:14px;margin-top:6px;line-height:1.65">
+        اتّهمتوا لاعب رقم <b>${toAr(inv.accusedIdx+1)}</b> (كان <b>${accRole.name}</b>).<br>
+        الدخيل الحقيقي كان لاعب رقم <b style="color:#FFD3DB">${toAr(intruderIdx+1)}</b> • المكان السري هو <b style="color:var(--amber)">${inv.locs6[secretIdx].title}</b> (${toAr(secretIdx+1)})!
+      </div>
+      ${bluffHtml}
+    </div>
+    ${renderLocsGrid(true)}
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+      <button class="btn-cta" onclick="dealRound()">جولة جديدة</button>
+      <button class="btn-ghost" onclick="inv.phase='setup';renderInvestigation()">إعدادات الجولة</button>
+    </div>
+  `;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeInspect(); closeInvestigation(); }
+});
+</script>
+</body></html>
